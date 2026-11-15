@@ -18,7 +18,7 @@
 \RequirePackage[expansion=false]{microtype}
 \RequirePackage[table,dvipsnames]{xcolor}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.55em}
+\setlength{\parskip}{0.4em}   % space between paragraphs (was 0.55em)
 
 %% ---------- Colours (match the course brief) ----------
 \definecolor{vOrange}{HTML}{E8702A}
@@ -53,7 +53,20 @@
 \titleformat{\section}{\Large\bfseries\color{vHeading}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries\color{vSubHeading}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{vSubHeading}}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+%  ---- VERTICAL SPACING (tweak the numbers here) -------------------------------
+%  \titlespacing*{cmd}{left}{space ABOVE the heading}{space BELOW the heading}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
+\titlespacing*{\subsubsection}{0pt}{0.5em}{0.15em}
+\newcommand{\vstretch}{1.15}   % table row height factor (was 1.35); 1 = tightest
+%  space around figures/tables (floats) and displayed equations
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\g@addto@macro\normalsize{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}}
+%  ------------------------------------------------------------------------------
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{vHeading}Viscometer Design \& Build}
@@ -61,7 +74,7 @@
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{1pt}
 \renewcommand{\headrule}{{\color{vRule}\hrule height \headrulewidth width\headwidth}\vskip-\headrulewidth}
-\captionsetup{font=small,labelfont={bf,color=vHeading},labelsep=period,skip=6pt}
+\captionsetup{font=small,labelfont={bf,color=vHeading},labelsep=period,skip=4pt}
 \setlist{itemsep=2pt,topsep=2pt}
 
 %% ---------- Units (siunitx) ----------
@@ -80,7 +93,7 @@
 
 %% ---------- Draft helpers (hidden with [final]) ----------
 \newcommand{\todo}[1]{\ifnotes{\textcolor{red}{\textbf{[TODO: #1]}}}\fi}
-\newcommand{\owner}[1]{\ifnotes{\par\noindent{\footnotesize\textsc{\color{vOrange}Owner: #1}}\par}\fi}
+\newcommand{\owner}[1]{\ifnotes{\par\vspace{-0.3\parskip}\noindent{\footnotesize\textsc{\color{vOrange}Owner: #1}}\par\vspace{-0.3\parskip}}\fi}
 \newcommand{\tbd}{\textcolor{red}{TBD}}
 
 %% ---------- Images (placeholder box if the file is missing) ----------
@@ -115,7 +128,7 @@
 %% ---------- Tables ----------
 %  \begin{vtable}{caption}{label} ... \end{vtable}  -> reference with \cref{tab:label}
 \newenvironment{vtable}[2]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.25}%
+  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}}{\end{table}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
@@ -151,12 +164,12 @@
 \newcommand{\vneg}[1]{\textcolor{red}{#1}}              % red value (negative / bad)
 \newcommand{\vpos}[1]{\textcolor{OliveGreen}{#1}}       % green value (positive / good)
 \newenvironment{vtab}[3]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.35}%
+  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
   \begin{tabular}{|H|*{\numexpr#3-1\relax}{G|}}\expandafter\hhline\expandafter{\vhl}}%
  {\end{tabular}\end{table}}
 \newenvironment{vtabplain}[3]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.35}%
+  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
   \begin{tabular}{|*{#3}{G|}}\expandafter\hhline\expandafter{\vhl}}%
  {\end{tabular}\end{table}}
