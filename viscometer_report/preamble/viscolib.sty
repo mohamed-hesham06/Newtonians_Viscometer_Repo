@@ -58,7 +58,11 @@
 \titlespacing*{\section}{0pt}{0.9em}{0.3em}
 \titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
 \titlespacing*{\subsubsection}{0pt}{0.5em}{0.15em}
-\newcommand{\vstretch}{1.15}   % table row height factor (was 1.35); 1 = tightest
+\newcommand{\vstretch}{1.05}   % table row height factor (was 1.15 / 1.35); 1 = tightest
+%  Table font = the Gantt chart's rendered text size (\scriptsize scaled by \resizebox in 02_project_plan.tex = about 9.3pt).
+%  Change the two numbers to resize the text in ALL tables at once.
+\newcommand{\vtabfont}{\fontsize{9.3}{11}\selectfont}
+\newcommand{\vtabsep}{4pt}   % left/right cell padding in tables (LaTeX default is 6pt)
 %  space around figures/tables (floats) and displayed equations
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
@@ -128,7 +132,7 @@
 %% ---------- Tables ----------
 %  \begin{vtable}{caption}{label} ... \end{vtable}  -> reference with \cref{tab:label}
 \newenvironment{vtable}[2]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}}{\end{table}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
@@ -160,16 +164,16 @@
 \newcommand{\vtotal}{\rowcolor{vTableSide!\vtotalpct}\color{black}\bfseries}
 %  Bullet points inside a table cell (items separated by \\ ; long items wrap neatly):
 %     \vbul{First point \\ Second point \\ Third point}
-\newcommand{\vbul}[1]{\renewcommand{\arraystretch}{1.05}\setlength{\extrarowheight}{1pt}\begin{tabular}{@{\textbullet\hspace{0.45em}}>{\raggedright\arraybackslash}p{\dimexpr\vcw-2\tabcolsep-1.3em\relax}@{}}#1\end{tabular}}
+\newcommand{\vbul}[1]{\renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{0pt}\begin{tabular}{@{\textbullet\hspace{0.45em}}>{\raggedright\arraybackslash}p{\dimexpr\vcw-2\tabcolsep-1.3em\relax}@{}}#1\end{tabular}}
 \newcommand{\vneg}[1]{\textcolor{red}{#1}}              % red value (negative / bad)
 \newcommand{\vpos}[1]{\textcolor{OliveGreen}{#1}}       % green value (positive / good)
 \newenvironment{vtab}[3]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
   \begin{tabular}{|H|*{\numexpr#3-1\relax}{G|}}\expandafter\hhline\expandafter{\vhl}}%
  {\end{tabular}\end{table}}
 \newenvironment{vtabplain}[3]{%
-  \begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{\vstretch}%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
   \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
   \begin{tabular}{|*{#3}{G|}}\expandafter\hhline\expandafter{\vhl}}%
  {\end{tabular}\end{table}}
