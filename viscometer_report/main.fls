@@ -1,6 +1,6 @@
-PWD c:\Users\mohamed hesham\OneDrive\Desktop\term 5\viscometer_report_template\viscometer_report
+PWD c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report
 INPUT C:\Users\mohamed hesham\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\viscometer_report_template\viscometer_report\main.tex
+INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\main.tex
 OUTPUT main.log
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
