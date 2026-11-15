@@ -1,0 +1,36 @@
+\section{Project Organisation and Timeline}\label{sec:plan}
+\owner{Project lead}
+\subsection{Team Structure}
+The team is divided into four subteams (\cref{tab:subteams}).
+
+\begin{vtab}{Subteam responsibilities}{subteams}{3}
+\vhead Subteam & Members & Responsibility \rr
+R\&D & \tbd &
+  \vbul{Theory and principle selection \\ Uncertainty analysis \\ Validity-regime checks} \rr
+Mechanical & \tbd &
+  \vbul{Frame and rotating/falling parts \\ Fabrication \\ Alignment} \rr
+Hardware & \tbd &
+  \vbul{Sensors \\ Motor/driver and power \\ Display wiring} \rr
+Firmware & \tbd &
+  \vbul{Acquisition and calibration \\ Computation of $\mu$ and $\nu$ \\ User interface} \rr
+\end{vtab}
+
+\subsection{Timeline}
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{%
+\begin{ganttchart}[hgrid,vgrid,x unit=0.75cm,y unit title=0.6cm,y unit chart=0.65cm,
+  title/.append style={fill=vNavy},title label font=\color{white}\footnotesize,
+  bar/.append style={fill=vOrange,draw=vOrange!70!black},bar label font=\footnotesize,
+  canvas/.append style={draw=gray}]{1}{12}
+  \gantttitle{Week}{12}\\
+  \gantttitlelist{1,...,12}{1}\\
+  \ganttbar{Principle selection}{1}{2}\\
+  \ganttbar{Design \& calculations}{2}{4}\\
+  \ganttbar{Procurement}{4}{5}\\
+  \ganttbar{Fabrication \& wiring}{5}{8}\\
+  \ganttbar{Firmware \& calibration}{6}{9}\\
+  \ganttbar{Testing (3 fluids)}{9}{10}\\
+  \ganttbar{Report, poster, rehearsal}{10}{12}
+\end{ganttchart}}
+\caption{Project timeline (edit the weeks and tasks).}\label{fig:gantt}
+\end{figure}

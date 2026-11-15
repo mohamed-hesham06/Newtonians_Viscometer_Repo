@@ -1,0 +1,25 @@
+\section{Sources of Error and Limitations}\label{sec:errors}
+\subsection{Sources of Error}
+\owner{R\&D with Mechanical}
+\todo{Measurement errors (timing, rpm, temperature, geometry), alignment, end effects, temperature drift. Quantify each.}
+
+\subsection{Uncertainty Analysis}
+For $y=f(x_1,\dots,x_n)$ with independent inputs,
+\begin{equation}\label{eq:uncertainty}
+  u_y=\sqrt{\sum_{i=1}^{n}\left(\frac{\partial f}{\partial x_i}\,u_{x_i}\right)^{2}}.
+\end{equation}
+\todo{Apply \cref{eq:uncertainty} to the working equation \cref{eq:working}; give accuracy, precision, repeatability.}
+
+\subsection{Validity Limits and Regime Checks}
+\owner{R\&D}
+\todo{State where the measurement breaks down (e.g.\ Stokes regime limit on $\Rey$ for a falling ball, or critical Taylor number \cite{taylor1923} for a rotational design). Show the theoretical, numerical and/or experimental checks that operation stays in the valid regime.}
+
+\begin{vtab}{Validity checks per test fluid}{validity}{4}
+\vhead Fluid & Operating $\Rey$ or $\Tay$ & Limit & Valid? \rr
+Water      & \tbd & \tbd & \tbd \rr
+Glycerin   & \tbd & \tbd & \tbd \rr
+Opaque oil & \tbd & \tbd & \tbd \rr
+\end{vtab}
+
+\subsection{Limitations}
+\todo{Viscosity range, Newtonian-only, temperature range, volume needed, etc.}

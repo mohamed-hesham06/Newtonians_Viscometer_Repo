@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{preamble/viscolib}
+% ---- Optional: recolour everything right here (uncomment to try) ----
+% \colorlet{vTableHead}{teal!70!black}
+% \colorlet{vTableSide}{purple}
+% \colorlet{vRule}{red}
+\begin{document}
+\section*{Library guide (not part of the report)}
+Compile this file to see every macro in action; copy the lines you need into your sections.
+
+\section{Tables}
+\subsection{Styled table: 4 columns, 2 rows}
+\begin{vtab}{Example (dummy numbers)}{ex1}{4}
+\vhead Sub-interval & Measured (s) & Expected (s) & Difference (s) \rr
+Step A & 15 & 10 & \vneg{-5} \rr
+Step B & 20 & 10 (no tank) & \vneg{-10} \rr
+\end{vtab}
+
+\subsection{More rows and columns}
+Raise the last number to add columns; each extra row is one more line ending in \verb|\rr|.
+\begin{vtab}{Six columns, four rows}{ex2}{6}
+\vhead Fluid & $T$ (\si{\celsius}) & $\mu$ (\si{\cP}) & $\nu$ (\si{\cSt}) & $\rho$ (\si{\kg\per\metre\cubed}) & Status \rr
+Row 1 & 1 & 2 & 3 & 4 & \vpos{OK} \rr
+Row 2 & 1 & 2 & 3 & 4 & \vneg{Check} \rr
+Row 3 & 1 & 2 & 3 & 4 & \vpos{OK} \rr
+\end{vtab}
+
+\subsection{Without the coloured first column}
+\begin{vtabplain}{Plain grid}{ex3}{3}
+\vhead A & B & C \rr
+1 & 2 & 3 \rr
+\end{vtabplain}
+
+\section{Figures}
+\fig[0.5\linewidth]{demo.png}{A normal figure (placeholder shown when the file is missing).}{demo}
+\figwrap[r]{0.4\linewidth}{demo2.png}{A wrapped figure.}{demo2}
+Text placed after \verb|\figwrap| flows around the image. Use \verb|[l]| to put the image on the left. This paragraph is just filler so you can see the wrapping effect in the compiled guide. Keep wrapped figures between paragraphs and away from section starts for the cleanest result.
+
+\figtwo{a.jpg}{First}{b.jpg}{Second}{Two images side by side.}{two}
+Cross-reference with \cref{fig:demo}, \cref{tab:ex1}, \cref{fig:two}.
+
+\section{Units, notation, helpers}
+\SI{25.0}{\celsius}, \SI{1.5}{\cP}, \SI{3}{\cSt}, \SI{120}{\rpm}, \SI{750}{\EGP}; $\Rey$, $\Tay$, $\dyn$, $\kin$.\\
+\todo{a to-do note} \tbd\ (hidden with \texttt{[final]}); \owner{Mechanical}
+\begin{infobox}{Info box}Use for key assumptions or definitions.\end{infobox}
+\end{document}

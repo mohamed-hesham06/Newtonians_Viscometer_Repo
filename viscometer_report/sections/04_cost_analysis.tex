@@ -1,0 +1,22 @@
+\section{Cost Analysis and Budget}\label{sec:cost}
+\owner{All subteams (one row per item)}
+\Cref{tab:bom} lists the itemised bill of materials in Egyptian pounds.
+
+\begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.35}
+\caption{Bill of materials (example rows -- replace)}\label{tab:bom}
+\arrayrulecolor{vTableLine}\setlength{\arrayrulewidth}{\bomrule}\setlength{\bomthick}{\arrayrulewidth}
+\begin{tabular}{!{\vrule width \bomthick}>{\columncolor{vTableSide}\bfseries\color{white}\centering\arraybackslash}m{2.6cm}%
+                |>{\raggedright\arraybackslash}m{\bomitemw}%
+                |>{\centering\arraybackslash}m{1.3cm}%
+                |>{\raggedleft\arraybackslash}m{3.5cm}%
+                |>{\raggedleft\arraybackslash}m{3cm}!{\vrule width \bomthick}}
+\noalign{\hrule height \bomthick}
+\rowcolor{vTableHead}
+\hdr{Subteam} & \hdr{Item} & \hdr{Qty} & \hdr{Unit price (EGP)} & \hdr{Total (EGP)} \rrf
+                         & Example item A & 2 & 150 & 300 \rrs
+\bomgroup{2}{Mechanical} & Example item B & 1 & 100 & 100 \rrf
+\bomgroup{1}{Hardware}   & Example item C & 1 & 350 & 350 \rrf
+\rowcolor{vTableSide!\vtotalpct}\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{750} \rrf
+\end{tabular}
+\end{table}
+Fabrication techniques used: \tbd.
