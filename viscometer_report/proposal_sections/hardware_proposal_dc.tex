@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\title{Hardware Subsystem -- Low-Cost Couette Rheometer}
+\date{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\hdrrow}{\rowcolor{gray!25}}
+\newcommand{\grouprow}[1]{\rowcolor{gray!12}\multicolumn{5}{l}{\textbf{#1}}\\ \hline}
+
+\definecolor{phaseA}{HTML}{4E79A7}
+\definecolor{phaseB}{HTML}{59A14F}
+\definecolor{phaseC}{HTML}{F28E2B}
+\definecolor{phaseD}{HTML}{B07AA1}
+\definecolor{phaseE}{HTML}{9C9C9C}
+
+\begin{document}
+
+\section{Hardware Subsystem (DC Motor Design)}
+
+\subsection{Concept of operation}
+
+The hardware follows the strain-controlled cylindrical Couette design of the open-source rheometer by Erni et al.\ (Scientific Reports 14, 30187, 2024). A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The cup is free to rotate slightly about the same axis, and a tab on the cup presses on a beam load cell fixed to the base. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature, and viscosity is computed as shear stress divided by shear rate. Shear rate follows from the rotation speed and the cylinder geometry, and shear stress follows from the measured torque.
+
+\subsection{Measured variables}
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|L|}
+\hline
+\hdrrow \textbf{Variable} & \textbf{Sensor} & \textbf{Purpose} \\ \hline
+Reaction torque & Beam load cell (1\,kg) + HX711 amplifier & Primary measurement. Torque gives shear stress through the cylinder geometry. The raw reading is converted to N$\cdot$m with a calibration constant found using known weights or a fluid of known viscosity. \\ \hline
+Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Sets the shear rate. The speed must be known and steady during each measurement step. \\ \hline
+Fluid temperature & DS18B20 waterproof probe & Viscosity depends strongly on temperature, so every test is logged with the temperature to make results comparable. \\ \hline
+\end{tabularx}
+
+\subsection{Timeline}
+
+Every step and test is documented throughout the project.
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|L|}
+\hline
+\hdrrow \textbf{Dates} & \textbf{Phase} \\ \hline
+14/11 -- 19/11 & Research: concept of operation, component selection, measured variables \\ \hline
+20/11 -- 23/11 & Schematic design \\ \hline
+24/11 -- 29/11 & Firmware design and initial circuit testing \\ \hline
+30/11 -- 06/12 & Full system testing and calibration \\ \hline
+07/12 -- 13/12 & Spare days for delays \\ \hline
+\end{tabularx}
+
+\bigskip
+
+\begin{center}
+\begin{tikzpicture}[x=0.37cm,y=0.75cm,font=\footnotesize]
+  % date axis
+  \node[anchor=south west,font=\tiny] at (0,0.6) {14/11};
+  \node[anchor=south west,font=\tiny] at (6,0.6) {20/11};
+  \node[anchor=south west,font=\tiny] at (10,0.6) {24/11};
+  \node[anchor=south west,font=\tiny] at (16,0.6) {30/11};
+  \node[anchor=south west,font=\tiny] at (23,0.6) {07/12};
+  \node[anchor=south east,font=\tiny] at (30,0.6) {13/12};
+  % background tracks
+  \foreach \i in {0,1,2,3,4}{
+    \fill[gray!12] (0,-\i) rectangle (30,-\i+0.5);
+  }
+  % phase bars
+  \fill[phaseA] (0,0)   rectangle (6,0.5);
+  \fill[phaseB] (6,-1)  rectangle (10,-0.5);
+  \fill[phaseC] (10,-2) rectangle (16,-1.5);
+  \fill[phaseD] (16,-3) rectangle (23,-2.5);
+  \fill[phaseE] (23,-4) rectangle (30,-3.5);
+  % labels
+  \node[anchor=east] at (-0.2,0.25)  {Research};
+  \node[anchor=east] at (-0.2,-0.75) {Schematic design};
+  \node[anchor=east,align=right] at (-0.2,-1.75) {Firmware and initial\\circuit testing};
+  \node[anchor=east,align=right] at (-0.2,-2.75) {System testing and\\calibration};
+  \node[anchor=east] at (-0.2,-3.75) {Spare days};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Component selection}
+
+The design uses a yellow DC gearmotor with an L298 driver and an encoder for closed-loop speed control, together with the common components below.
+
+\subsubsection{Common components}
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|L|}
+\hline
+\hdrrow \textbf{Component} & \textbf{Purpose} \\ \hline
+Arduino Nano & Reads the HX711 and the temperature probe, drives the motor, runs the test sequence (tare, speed steps, dwell time) and logs the data. \\ \hline
+Beam load cell, 1\,kg (2 units) & Measures the force the cup tab applies at a known lever arm. Torque is force times lever arm. A low rated capacity is chosen because the torques to be measured are very small. The second unit is a spare or a second sensing point. \\ \hline
+HX711 amplifier and 24-bit ADC & The load cell outputs only a few millivolts. The HX711 powers the bridge, amplifies the signal and sends a digital value to the controller. \\ \hline
+DS18B20 waterproof temperature probe & Measures the fluid temperature, read before and after each run. It needs a 4.7\,k$\Omega$ pull-up resistor on its data line. \\ \hline
+OLED display, 0.96\,in, I2C & Shows the live torque, speed and temperature, and the state of the test sequence, without needing a computer connected. \\ \hline
+\end{tabularx}
+
+\subsubsection{Motor and drive: DC motor with encoder}
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|L|}
+\hline
+\hdrrow \textbf{Component} & \textbf{Purpose} \\ \hline
+Yellow DC gearmotor, dual shaft (3 to 12\,V) & Turns the cylinder. The gearbox reduces the speed, and the second shaft carries the encoder wheel. \\ \hline
+L298 motor driver module & Drives the motor with PWM and sets its direction. The speed is held constant by a PID loop that uses the encoder signal. \\ \hline
+LM393 IR slot sensor module + 20-slot encoder wheel & Gives 20 pulses per output revolution, so the controller can measure the rotation speed and close the speed loop. \\ \hline
+\end{tabularx}
+
+\textbf{Risks and notes.} The shear rate depends on the rotation speed, so the speed has to be controlled in closed loop. No current sensor is used, because the load cell measures the torque and motor current is a poor torque indicator at these small loads. Overload protection is done in firmware: if the encoder gives no pulses for about one second while the PWM is on, the controller sets the PWM to zero. The L298 drops about 2\,V, so the supply voltage is chosen at the schematic design stage to give the motor 3 to 6\,V, with the PWM duty limited in code. With only 20 pulses per revolution the speed estimate is slow and coarse at low speed (about 3 pulses per second at 10 RPM). Small yellow gearmotors also have plastic gears, backlash and a minimum drive voltage below which they stall, so the low end of the speed range may be hard to reach smoothly. This design is low cost but carries risk for speed accuracy, so it needs validation against a fluid of known viscosity.
+
+\newpage
+
+\subsection{Budget}
+
+Prices are taken from the team's component spreadsheet and are in EGP. The minimum is the listed price. The maximum adds an allowance of 20\% for price changes and delivery. The totals do not include the 12\,V power supply, the flexible shaft coupler, the bearings, wiring, or the 3D-printed and mechanical parts, because these are not yet priced in the spreadsheet.
+
+\begin{tabularx}{\textwidth}{|L|c|r|r|r|}
+\hline
+\hdrrow \textbf{Item} & \textbf{Qty} & \textbf{Unit (EGP)} & \textbf{Min (EGP)} & \textbf{Max (EGP)} \\ \hline
+\grouprow{Common components}
+Arduino Nano & 1 & 215 & 215 & 258 \\ \hline
+OLED display, 0.96\,in, I2C & 1 & 140 & 140 & 168 \\ \hline
+Load cell, 1\,kg & 2 & 130 & 260 & 312 \\ \hline
+HX711 amplifier & 1 & 40 & 40 & 48 \\ \hline
+DS18B20 waterproof probe & 1 & 65 & 65 & 78 \\ \hline
+\multicolumn{3}{|r|}{Subtotal} & 720 & 864 \\ \hline
+\grouprow{Motor and drive: DC motor}
+Yellow DC gearmotor, dual shaft & 1 & 45 & 45 & 54 \\ \hline
+L298 motor driver module & 1 & 75 & 75 & 90 \\ \hline
+LM393 IR slot sensor module & 1 & 40 & 40 & 48 \\ \hline
+Encoder wheel, 20 slots & 1 & 5 & 5 & 6 \\ \hline
+\multicolumn{3}{|r|}{Subtotal} & 165 & 198 \\ \hline
+\rowcolor{gray!25}\multicolumn{3}{|l|}{\textbf{Total}} & \textbf{885} & \textbf{1062} \\ \hline
+\end{tabularx}
+
+\end{document}
