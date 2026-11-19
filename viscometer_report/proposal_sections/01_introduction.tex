@@ -1,12 +1,11 @@
-% !TEX root = ../main.tex
+% !TEX root = ../proposal.tex
 \section{Introduction}\label{sec:intro}
-\owner{R\&D}
-\subsection{Purpose and Objectives}
-\todo{State the aim: a portable, low-cost viscometer for Newtonian liquids (transparent and opaque), displaying T, rpm or m/s, $\mu$ in cP and $\nu$ in cSt.}
+\subsection{Project Outline}
+A portable, low-cost rotational (Couette-type) viscometer that measures the dynamic viscosity (\si{\cP}) and kinematic viscosity (\si{\cSt}) 
+of Newtonian liquids. Measuring a wide range of viscosities from water to honey, whether transparent or opaque. 
+A spindle coupled to the rotor of a motor rotates in a cup filled with fluid. This causes a viscous torque on the
+ spindle which is transferred to the motor body. The motor body is free to rotate and in turn pushes on a lever arm 
+ connected to a load cell that measures force. Torque is then calculated using ($T = F \cdot \ell$) and rpm is captured
+  using an encoder on the motor. Lastly, another load cell is used to measure the mass of the liquid for calculation of 
+  density.
 
-\subsection{Background on Viscosity Measurement}
-Newton's law of viscosity relates shear stress to velocity gradient:
-\begin{equation}\label{eq:newton}
-  \tau = \dyn\,\frac{\dd u}{\dd y}, \qquad \kin = \frac{\dyn}{\rho}.
-\end{equation}
-Existing methods are reviewed in \cite{white}. \todo{Short review: capillary, falling-ball, rotational; why our principle was chosen.}
