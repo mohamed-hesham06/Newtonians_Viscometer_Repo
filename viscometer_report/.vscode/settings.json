@@ -1,3 +1,32 @@
 {
-  "latex-workshop.check.duplicatedLabels.enabled": false
+  "latex-workshop.check.duplicatedLabels.enabled": false,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-aux",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-bibtex",
+        "-auxdir=build",
+        "-outdir=%DIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (aux in build/)",
+      "tools": [
+        "latexmk-aux"
+      ]
+    }
+  ],
+  "latex-workshop.latex.autoClean.run": "never",
+  "files.exclude": {
+    "**/build": true,
+    "**/*.synctex.gz": true
+  }
 }
