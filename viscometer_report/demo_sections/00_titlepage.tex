@@ -1,0 +1,57 @@
+%% ============================================================
+%%  00_titlepage.tex  --  full-bleed cover page
+%%  Needs  figures/cover.png  (A4, 210x297 mm, 300 dpi).
+%%  The artwork is only the background: every piece of text below
+%%  is live LaTeX, so edit the macros in main.tex (or the lines
+%%  marked EDIT HERE) and recompile.
+%% ============================================================
+\usetikzlibrary{calc}
+\thispagestyle{empty}
+
+% Optional extra lines -- override them in main.tex if you like
+\providecommand{\coursename}{Fluid Mechanics 1 \& Engineering Fluid Mechanics}
+\providecommand{\coversubtitle}{Portable, low-cost viscometer for Newtonian liquids}
+\providecommand{\universityname}{University / Faculty / Department}   % EDIT HERE
+
+\begin{tikzpicture}[remember picture,overlay,
+    pg/.style={anchor=center}]
+  % shorthand: point (X mm, Y mm) measured from the bottom-left of the page
+  \newcommand{\atpage}[2]{($(current page.south west)+(#1 mm,#2 mm)$)}
+
+  % ---- background artwork (full page, no margins) ----
+  \IfFileExists{\figdir cover.png}{%
+    \node[anchor=south west,inner sep=0pt] at (current page.south west)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{\figdir cover.png}};
+  }{%
+    \shade[top color=vBlue!5,bottom color=vBlue!55]
+      (current page.south west) rectangle (current page.north east);
+  }
+
+  % ---- course name inside the navy top band ----
+  \node[text=white,font=\bfseries\small,align=center]
+    at \atpage{105}{292} {\coursename};
+
+  % ---- project title + subtitle ----
+  \node[anchor=north,text width=180mm,align=center,text=vNavy,
+        font=\fontsize{34}{38}\selectfont\bfseries]
+    at \atpage{105}{278} {\projecttitle};
+  \node[anchor=north,text width=170mm,align=center,text=vBlue,font=\large\itshape]
+    at \atpage{105}{255} {\coversubtitle};
+
+  % ---- team name badge ----
+  \node[fill=vOrange,text=white,rounded corners=4mm,minimum width=70mm,
+        minimum height=13mm,inner xsep=8mm,font=\Large\bfseries,align=center]
+    at \atpage{105}{66} {\teamname};
+
+  % ---- supervisors ----
+  \node[text=vOrange,font=\bfseries\large] at \atpage{105}{52} {Under the supervision of};
+  \node[anchor=north,text=vNavy,align=center,font=\normalsize]
+    at \atpage{105}{47}
+    {Dr.\ Essam Nabil Ahmed\\[2pt] Eng.\ Aya Khaled\\[2pt] Eng.\ Hagar El Halawani};
+
+  % ---- footer: university + date ----
+  \draw[vOrange,line width=0.8pt] \atpage{40}{24} -- \atpage{170}{24};
+  \node[text=vNavy,font=\small\bfseries] at \atpage{105}{18} {\universityname};
+  \node[text=vNavy,font=\small]          at \atpage{105}{11} {\reportdate};
+\end{tikzpicture}
+\clearpage

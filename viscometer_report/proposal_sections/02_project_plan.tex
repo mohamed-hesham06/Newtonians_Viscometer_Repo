@@ -1,0 +1,58 @@
+% !TEX root = ../main.tex
+\section{Project Organisation and Timeline}\label{sec:plan}
+\owner{Project lead}
+\subsection{Team Structure}
+The team is divided into four subteams (\cref{tab:subteams}).
+
+\begin{vtab}{Subteam responsibilities}{subteams}{3}
+\vhead Subteam & Members & Responsibility \rr
+R\&D & \tbd &
+  \vbul{Theory and principle selection \\ Uncertainty analysis \\ Validity-regime checks} \rr
+Mechanical & \tbd &
+  \vbul{Frame and rotating/falling parts \\ Fabrication \\ Alignment} \rr
+Hardware & \tbd &
+  \vbul{Sensors \\ Motor/driver and power \\ Display wiring} \rr
+Firmware & \tbd &
+  \vbul{Acquisition and calibration \\ Computation of $\mu$ and $\nu$ \\ User interface} \rr
+\end{vtab}
+
+\subsection{Timeline}
+% ---- Gantt colours: subteam rows = light orange of the BOM "Total" row, task bars = main orange ----
+\colorlet{vGanttGroup}{vTableSide!\vtotalpct}
+\colorlet{vGanttTask}{vTableSide}
+% weeks 2-3 are midterm weeks: grey block in every row (edit the numbers here if the weeks change)
+\newcommand{\gmid}{\ganttbar[bar/.append style={fill=gray!25,draw=gray!50}]{}{2}{3}}
+% subteam row: light-orange band over the working weeks (1 and 4-7), bold label
+\newcommand{\gteam}[1]{%
+  \ganttbar[bar/.append style={fill=vGanttGroup,draw=vTableSide!60!black},bar label font=\scriptsize\bfseries]{#1}{1}{1}%
+  \ganttbar[bar/.append style={fill=vGanttGroup,draw=vTableSide!60!black}]{}{4}{7}%
+  \gmid}
+% task row: \gtask{name}{first week}{last week}
+\newcommand{\gtask}[3]{%
+  \ganttbar[bar/.append style={fill=vGanttTask,draw=vTableSide!70!black}]{#1}{#2}{#3}%
+  \gmid}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{ganttchart}[hgrid,vgrid,x unit=1.4cm,y unit title=0.4cm,y unit chart=0.34cm,
+  title/.append style={fill=vNavy},title label font=\color{white}\scriptsize,
+  bar label font=\scriptsize,
+  canvas/.append style={draw=gray}]{1}{7}
+  \gantttitle{Week}{7}\\
+  \gantttitle{1}{1}\gantttitle[title/.append style={fill=gray!65}]{2}{1}\gantttitle[title/.append style={fill=gray!65}]{3}{1}%
+  \gantttitle{4}{1}\gantttitle{5}{1}\gantttitle{6}{1}\gantttitle{7}{1}\\
+  \gteam{R\&D}\\
+  \gtask{Theory and uncertainty analysis}{1}{5}\\
+  \gtask{Results analysis}{6}{7}\\
+  \gteam{Mechanical}\\
+  \gtask{Design, CAD and fabrication}{1}{5}\\
+  \gtask{Assembly, alignment, testing}{5}{7}\\
+  \gteam{Hardware}\\
+  \gtask{Circuit design and build}{1}{4}\\
+  \gtask{Sensor calibration, testing}{5}{7}\\
+  \gteam{Firmware}\\
+  \gtask{Algorithm and code}{1}{5}\\
+  \gtask{Calibration and final tuning}{5}{7}
+\end{ganttchart}}
+\caption{Project timeline by subteam. Weeks 2--3 (grey) are midterm weeks with no work scheduled.}\label{fig:gantt}
+\end{figure}

@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{preamble/viscolib}   % add [final] to hide TODO notes / owner tags before submission
+
+% ---- project metadata (used by the title page) ----
+\newcommand{\projecttitle}{Design \& Build a Viscometer}
+\newcommand{\teamname}{Team XX}
+\newcommand{\reportdate}{\today}
+
+\begin{document}
+
+\pagenumbering{roman}
+\input{demo_sections/00_titlepage}
+\clearpage
+\pagenumbering{arabic}
+
+% \tableofcontents\clearpage   % uncomment if the supervisors want a TOC (check if it counts toward 15 pages)
+
+\input{demo_sections/01_introduction}
+\input{demo_sections/02_project_plan}
+\input{demo_sections/03_design_methodology}
+\input{demo_sections/04_cost_analysis}
+\input{demo_sections/05_errors_limitations}
+\input{demo_sections/06_testing_results}
+\input{demo_sections/07_discussion}
+\input{demo_sections/08_conclusion}
+
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+
+\input{demo_sections/09_appendix}   % raw data, drawings, code -- check whether it counts toward the page limit
+\input{demo_sections/10_team}       % MUST stay last: single page, photos + contributions
+
+\end{document}

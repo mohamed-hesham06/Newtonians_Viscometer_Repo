@@ -1,7 +1,7 @@
 PWD c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report
 INPUT C:\Users\mohamed hesham\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\main.tex
-OUTPUT main.log
+INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\demo.tex
+OUTPUT demo.log
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\base\size11.clo
@@ -321,10 +321,10 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmr.f
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def
-INPUT .\main.aux
-INPUT .\main.aux
-INPUT main.aux
-OUTPUT main.aux
+INPUT .\demo.aux
+INPUT .\demo.aux
+INPUT demo.aux
+OUTPUT demo.aux
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-cmr.cfg
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-cmr.cfg
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-cmr.cfg
@@ -343,19 +343,19 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\translatio
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\caption\ltcaption.sty
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\caption\ltcaption.sty
-INPUT .\main.out
-INPUT .\main.out
-INPUT main.out
-INPUT main.out
-OUTPUT main.pdf
-INPUT .\main.out
-INPUT .\main.out
-OUTPUT main.out
-INPUT .\sections\00_titlepage.tex
-INPUT .\sections\00_titlepage.tex
-INPUT .\sections\00_titlepage.tex
-INPUT .\sections\00_titlepage.tex
-INPUT sections\00_titlepage.tex
+INPUT .\demo.out
+INPUT .\demo.out
+INPUT demo.out
+INPUT demo.out
+OUTPUT demo.pdf
+INPUT .\demo.out
+INPUT .\demo.out
+OUTPUT demo.out
+INPUT .\demo_sections\00_titlepage.tex
+INPUT .\demo_sections\00_titlepage.tex
+INPUT .\demo_sections\00_titlepage.tex
+INPUT .\demo_sections\00_titlepage.tex
+INPUT demo_sections\00_titlepage.tex
 INPUT .\figures\cover.png
 INPUT .\figures\cover.png
 INPUT .\figures\cover.png
@@ -374,11 +374,11 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-ec.enc
-INPUT .\sections\01_introduction.tex
-INPUT .\sections\01_introduction.tex
-INPUT .\sections\01_introduction.tex
-INPUT .\sections\01_introduction.tex
-INPUT sections\01_introduction.tex
+INPUT .\demo_sections\01_introduction.tex
+INPUT .\demo_sections\01_introduction.tex
+INPUT .\demo_sections\01_introduction.tex
+INPUT .\demo_sections\01_introduction.tex
+INPUT demo_sections\01_introduction.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
@@ -421,11 +421,11 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
-INPUT .\sections\02_project_plan.tex
-INPUT .\sections\02_project_plan.tex
-INPUT .\sections\02_project_plan.tex
-INPUT .\sections\02_project_plan.tex
-INPUT sections\02_project_plan.tex
+INPUT .\demo_sections\02_project_plan.tex
+INPUT .\demo_sections\02_project_plan.tex
+INPUT .\demo_sections\02_project_plan.tex
+INPUT .\demo_sections\02_project_plan.tex
+INPUT demo_sections\02_project_plan.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\rm-lmr9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\rm-lmr7.tfm
@@ -449,11 +449,11 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ts1-lmr9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr8.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx8.tfm
-INPUT .\sections\03_design_methodology.tex
-INPUT .\sections\03_design_methodology.tex
-INPUT .\sections\03_design_methodology.tex
-INPUT .\sections\03_design_methodology.tex
-INPUT sections\03_design_methodology.tex
+INPUT .\demo_sections\03_design_methodology.tex
+INPUT .\demo_sections\03_design_methodology.tex
+INPUT .\demo_sections\03_design_methodology.tex
+INPUT .\demo_sections\03_design_methodology.tex
+INPUT demo_sections\03_design_methodology.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathit.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-rm.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-ts1.enc
@@ -462,54 +462,54 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
-INPUT .\sections\04_cost_analysis.tex
-INPUT .\sections\04_cost_analysis.tex
-INPUT .\sections\04_cost_analysis.tex
-INPUT .\sections\04_cost_analysis.tex
-INPUT sections\04_cost_analysis.tex
-INPUT .\sections\05_errors_limitations.tex
-INPUT .\sections\05_errors_limitations.tex
-INPUT .\sections\05_errors_limitations.tex
-INPUT .\sections\05_errors_limitations.tex
-INPUT sections\05_errors_limitations.tex
-INPUT .\sections\06_testing_results.tex
-INPUT .\sections\06_testing_results.tex
-INPUT .\sections\06_testing_results.tex
-INPUT .\sections\06_testing_results.tex
-INPUT sections\06_testing_results.tex
+INPUT .\demo_sections\04_cost_analysis.tex
+INPUT .\demo_sections\04_cost_analysis.tex
+INPUT .\demo_sections\04_cost_analysis.tex
+INPUT .\demo_sections\04_cost_analysis.tex
+INPUT demo_sections\04_cost_analysis.tex
+INPUT .\demo_sections\05_errors_limitations.tex
+INPUT .\demo_sections\05_errors_limitations.tex
+INPUT .\demo_sections\05_errors_limitations.tex
+INPUT .\demo_sections\05_errors_limitations.tex
+INPUT demo_sections\05_errors_limitations.tex
+INPUT .\demo_sections\06_testing_results.tex
+INPUT .\demo_sections\06_testing_results.tex
+INPUT .\demo_sections\06_testing_results.tex
+INPUT .\demo_sections\06_testing_results.tex
+INPUT demo_sections\06_testing_results.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathex.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathsy.enc
-INPUT .\sections\07_discussion.tex
-INPUT .\sections\07_discussion.tex
-INPUT .\sections\07_discussion.tex
-INPUT .\sections\07_discussion.tex
-INPUT sections\07_discussion.tex
-INPUT .\sections\08_conclusion.tex
-INPUT .\sections\08_conclusion.tex
-INPUT .\sections\08_conclusion.tex
-INPUT .\sections\08_conclusion.tex
-INPUT sections\08_conclusion.tex
-INPUT .\main.bbl
-INPUT .\main.bbl
-INPUT main.bbl
+INPUT .\demo_sections\07_discussion.tex
+INPUT .\demo_sections\07_discussion.tex
+INPUT .\demo_sections\07_discussion.tex
+INPUT .\demo_sections\07_discussion.tex
+INPUT demo_sections\07_discussion.tex
+INPUT .\demo_sections\08_conclusion.tex
+INPUT .\demo_sections\08_conclusion.tex
+INPUT .\demo_sections\08_conclusion.tex
+INPUT .\demo_sections\08_conclusion.tex
+INPUT demo_sections\08_conclusion.tex
+INPUT .\demo.bbl
+INPUT .\demo.bbl
+INPUT demo.bbl
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
-INPUT .\sections\09_appendix.tex
-INPUT .\sections\09_appendix.tex
-INPUT .\sections\09_appendix.tex
-INPUT .\sections\09_appendix.tex
-INPUT sections\09_appendix.tex
+INPUT .\demo_sections\09_appendix.tex
+INPUT .\demo_sections\09_appendix.tex
+INPUT .\demo_sections\09_appendix.tex
+INPUT .\demo_sections\09_appendix.tex
+INPUT demo_sections\09_appendix.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtk10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtti10.tfm
-INPUT .\sections\10_team.tex
-INPUT .\sections\10_team.tex
-INPUT .\sections\10_team.tex
-INPUT .\sections\10_team.tex
-INPUT sections\10_team.tex
-INPUT main.aux
-INPUT .\main.out
-INPUT .\main.out
+INPUT .\demo_sections\10_team.tex
+INPUT .\demo_sections\10_team.tex
+INPUT .\demo_sections\10_team.tex
+INPUT .\demo_sections\10_team.tex
+INPUT demo_sections\10_team.tex
+INPUT demo.aux
+INPUT .\demo.out
+INPUT .\demo.out
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx12.pfb
