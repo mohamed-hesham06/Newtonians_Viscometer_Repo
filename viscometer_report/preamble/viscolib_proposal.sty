@@ -186,12 +186,13 @@
 %                             cells of the rows above it stay empty.
 %     \rrs                  : end a row INSIDE a subteam (rule under the item columns only)
 %     \rrf                  : end the LAST row of a subteam / the header / the total row
+%                          (also paints the first column's row seam in the orange colour so no white hairlines show)
 %  \bomrule = ONE border width for the whole BOM table (change it here, e.g. 0.4pt or 0.8pt).
 \newlength{\bomthick}
 \newcommand{\bomrule}{0.6pt}
 \newcommand{\bomgroup}[2]{\multirow{-#1}{*}{#2}}
 \newcommand{\rrf}{\\\noalign{\hrule height \bomthick}}
-\newcommand{\rrs}{\\\cline{2-5}}
+\newcommand{\rrs}{\\\arrayrulecolor{vTableSide}\cline{1-1}\arrayrulecolor{vTableLine}\cline{2-5}}
 % width of the Item column = text width minus the other four columns (2.6+1.3+3.5+3 cm) and the rules
 \newcommand{\bomitemw}{\dimexpr\linewidth-10.4cm-10\tabcolsep-4\arrayrulewidth-2\bomthick\relax}
 

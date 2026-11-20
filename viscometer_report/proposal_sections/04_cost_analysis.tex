@@ -1,10 +1,8 @@
 % !TEX root = ../proposal.tex
 \section{Cost Analysis and Budget}\label{sec:cost}
-\owner{All subteams (one row per item)}
-\Cref{tab:bom} lists the itemised bill of materials in Egyptian pounds.
 
 \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}
-\caption{Bill of materials (example rows -- replace)}\label{tab:bom}
+\caption{Bill of materials (rough estimates)}\label{tab:bom}
 \arrayrulecolor{vTableLine}\setlength{\arrayrulewidth}{\bomrule}\setlength{\bomthick}{\arrayrulewidth}
 \begin{tabular}{!{\vrule width \bomthick}>{\columncolor{vTableSide}\bfseries\color{white}\centering\arraybackslash}m{2.6cm}%
                 |>{\raggedright\arraybackslash}m{\bomitemw}%
@@ -14,10 +12,21 @@
 \noalign{\hrule height \bomthick}
 \rowcolor{vTableHead}
 \hdr{Subteam} & \hdr{Item} & \hdr{Qty} & \hdr{Unit price (EGP)} & \hdr{Total (EGP)} \rrf
-                         & Example item A & 2 & 150 & 300 \rrs
-\bomgroup{2}{Mechanical} & Example item B & 1 & 100 & 100 \rrf
-\bomgroup{1}{Hardware}   & Example item C & 1 & 350 & 350 \rrf
-\rowcolor{vTableSide!\vtotalpct}\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{750} \rrf
+                         & Beech wooden Base & 1 & 150 & 150 \rrs
+                         & Aluminum Stands & 1 & 100 & 100 \rrs
+                         & Stainless Steel Spindles & 3 & 50 & 150 \rrs
+                         & Uxcell Ball Bearings & 2 & 180 & 360 \rrs
+                         & 3D-printed motor cap  & 1 & 200 & 200 \rrs
+\bomgroup{6}{Mechanical} & 3d-printed lever & 1 & 50 & 50 \rrf
+                         & Arduino Nano & 1 & 215 & 215 \rrs
+                         & OLED display($0.96 in$) I2C & 2 & 130 & 260 \rrs
+                         & Load Cell ($1kg$) & 1 & 240 & 240 \rrs
+                         & HX711 amplifier & 1 & 40 & 40 \rrs
+                         & DS18B20 waterproof probe  & 1 & 65 & 65 \rrs
+                         & DC gearmotor, dual shaft & 1 & 45 & 45 \rrs
+                         & L298 motor driver module & 1 & 75 & 75 \rrs
+                         & LM393 IR slot sensor module & 1 & 40 & 40 \rrs
+\bomgroup{9}{Hardware}  & Encoder wheel (20 slots) & 1 & 5 & 5 \rrf
+\rowcolor{vTableSide!\vtotalpct}\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{1995} \rrf
 \end{tabular}
 \end{table}
-Fabrication techniques used: \tbd.

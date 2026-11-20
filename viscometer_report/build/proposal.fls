@@ -358,8 +358,6 @@ INPUT .\proposal_sections\01_introduction.tex
 INPUT proposal_sections\01_introduction.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
@@ -405,6 +403,8 @@ INPUT .\proposal_sections\02_project_plan.tex
 INPUT .\proposal_sections\02_project_plan.tex
 INPUT .\proposal_sections\02_project_plan.tex
 INPUT proposal_sections\02_project_plan.tex
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx10.tfm
@@ -435,28 +435,38 @@ INPUT .\proposal_sections\03_design_methodology.tex
 INPUT .\proposal_sections\03_design_methodology.tex
 INPUT .\proposal_sections\03_design_methodology.tex
 INPUT proposal_sections\03_design_methodology.tex
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-ec.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-rm.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathit.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathsy.enc
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-ts1.enc
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\viscometer assembly.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT .\figures\torque load cell.PNG
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx9.tfm
+INPUT .\figures\density load cell.PNG
+INPUT .\figures\density load cell.PNG
+INPUT .\figures\density load cell.PNG
+INPUT .\figures\density load cell.PNG
+INPUT .\figures\density load cell.PNG
+INPUT .\figures\density load cell.PNG
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx10.tfm
 INPUT .\proposal_sections\04_cost_analysis.tex
 INPUT .\proposal_sections\04_cost_analysis.tex
 INPUT .\proposal_sections\04_cost_analysis.tex
 INPUT .\proposal_sections\04_cost_analysis.tex
 INPUT proposal_sections\04_cost_analysis.tex
-INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.bbl
-INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.bbl
-INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.bbl
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.aux
 INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.out
 INPUT c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.out
@@ -468,8 +478,6 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\l
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx8.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx9.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx9.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmcsc10.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmcsc10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi9.pfb
@@ -480,9 +488,5 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\l
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr8.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmri10.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmri10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy10.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb

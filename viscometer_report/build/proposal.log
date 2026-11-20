@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  19 NOV 2026 20:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  20 NOV 2026 09:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -949,85 +949,88 @@ Package hyperref Info: Link coloring ON on input line 8.
 \openout4 = `proposal.out'.
 
  (proposal_sections/01_introduction.tex
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 4.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 4.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 4.
+(Font)              <10.95> on input line 3.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 4.
+(Font)              <8> on input line 3.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 4.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 4.
+(Font)              <6> on input line 3.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 4.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )) (proposal_sections/02_project_plan.tex
-LaTeX Font Info:    Calculating math sizes for size <9.3> on input line 6.
+LaTeX Font Info:    Calculating math sizes for size <9.3> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9.3> on input line 6.
+(Font)              <9.3> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.50996> on input line 6.
+(Font)              <6.50996> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <4.65> on input line 6.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 9.
+(Font)              <4.65> on input line 7.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 10.
  (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)) (proposal_sections/03_design_methodology.tex
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/9'.
-(microtype)             Ignoring protrusion settings for this character.
- [1{C:/Users/mohamed hesham/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
+)) (proposal_sections/03_design_methodology.tex [1{C:/Users/mohamed hesham/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
 
 {C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 10.
- (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-) (proposal_sections/04_cost_analysis.tex) (c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.bbl [2]) [3] (c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.aux)
+<figures/viscometer assembly.PNG, id=66, 1136.245pt x 652.4375pt>
+File: figures/viscometer assembly.PNG Graphic file (type png)
+<use figures/viscometer assembly.PNG>
+Package pdftex.def Info: figures/viscometer assembly.PNG  used on input line 12.
+(pdftex.def)             Requested size: 283.39244pt x 162.7207pt.
+<figures/torque load cell.PNG, id=68, 1136.245pt x 652.4375pt>
+File: figures/torque load cell.PNG Graphic file (type png)
+<use figures/torque load cell.PNG>
+Package pdftex.def Info: figures/torque load cell.PNG  used on input line 20.
+(pdftex.def)             Requested size: 226.70963pt x 130.17656pt.
+<figures/density load cell.PNG, id=69, 1136.245pt x 652.4375pt>
+File: figures/density load cell.PNG Graphic file (type png)
+<use figures/density load cell.PNG>
+Package pdftex.def Info: figures/density load cell.PNG  used on input line 20.
+(pdftex.def)             Requested size: 226.70963pt x 130.17656pt.
+ [2 <./figures/viscometer assembly.PNG> <./figures/torque load cell.PNG> <./figures/density load cell.PNG>]) (proposal_sections/04_cost_analysis.tex) [3] (c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `proposal.out' has not changed.
-(rerunfilecheck)             Checksum: 8BD16F57ED5502934152FEE8C0812F92;2095.
+(rerunfilecheck)             Checksum: F312F1A3CB3116DD12BC7FB0F1FF55BF;1507.
  ) 
 Here is how much of TeX's memory you used:
- 38426 strings out of 467871
- 806521 string characters out of 5413984
- 1380242 words of memory out of 5000000
- 66709 multiletter control sequences out of 15000+600000
- 699766 words of font info for 90 fonts, out of 8000000 for 9000
+ 38383 strings out of 467871
+ 806045 string characters out of 5413984
+ 1380274 words of memory out of 5000000
+ 66680 multiletter control sequences out of 15000+600000
+ 695385 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,21n,108p,1099b,1190s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on "c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.pdf" (3 pages, 311734 bytes).
+ 99i,20n,108p,1099b,1093s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb>
+Output written on "c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.pdf" (3 pages, 3728387 bytes).
 PDF statistics:
- 163 PDF objects out of 1000 (max. 8388607)
- 25 named destinations out of 1000 (max. 500000)
- 11885 words of extra memory for PDF output out of 12000 (max. 10000000)
+ 143 PDF objects out of 1000 (max. 8388607)
+ 20 named destinations out of 1000 (max. 500000)
+ 10860 words of extra memory for PDF output out of 12000 (max. 10000000)
 

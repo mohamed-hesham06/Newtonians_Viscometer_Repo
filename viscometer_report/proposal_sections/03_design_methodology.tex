@@ -1,26 +1,37 @@
 % !TEX root = ../proposal.tex
 \section{Design and Methodology}\label{sec:design}
 
-\subsection{Measurement Principle and Governing Equations}\label{sec:principle}
-
-
 \subsection{Mechanical Design}\label{sec:mech}
-\owner{Mechanical}
-\figwrap[r]{0.42\linewidth}{mech_assembly.png}{Mechanical assembly.}{assembly}
-Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled. Wrapped figures are placed with the \verb|\figwrap| command, which lets text flow around the image. Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled. \todo{Replace this paragraph.}
+The instrument is built on a beech wooden base, chosen because it is rigid, inexpensive, easy to machine and electrically insulating. 
+The base carries the liquid cup, the second load cell and the electronics, and it is heavy enough to keep the instrument stable while the motor runs. 
+A pair of aluminum stands rises from the base and holds a horizontal arm above the cup, which supports the motor assembly, the torque load 
+cell and the display. Aluminum was selected for its stiffness-to-weight ratio and because it will not corrode in contact with liquid spills. 
+The arm is positioned so that the spindle hangs at the centre of the cup, and the cup sits in a fixed location on the base 
+so that the gap between the spindle and the cup wall is the same in every test. The CAD assembly is presented in \cref{fig:assembly}.
 
-\subsection{Hardware and Electronics}\label{sec:hw}
-\owner{Hardware}
-\todo{Sensors, temperature probe, motor and driver, power supply, display, wiring diagram.}
-\fig[0.6\linewidth]{wiring.png}{Wiring diagram.}{wiring}
+\fig[0.6\linewidth]{viscometer assembly.PNG}{Viscometer Assembly}{assembly}
 
-\subsection{Firmware and Signal Processing}\label{sec:fw}
-\owner{Firmware}
-\todo{Acquisition, calibration, conversion to $\mu$ and $\nu$, display logic, flowchart. Full code goes in the appendix.}
+The motor sits in a 3D-printed cap that is supported by two ball bearings, one at each end of the housing. 
+Using two bearings keeps the housing centred on the spindle axis, so it can turn freely without wobbling or tilting, and this keeps bearing 
+friction, the main mechanical source of error in the torque reading, as low as possible. The lever is also 3D-printed, so its length can 
+be changed easily during testing. Three stainless steel spindles of different sizes are provided so that the torque stays within the load cell’s 
+range for both thin and thick liquids, and stainless steel is easy to clean between tests. The main concept of operation is shown in \cref{fig:main concept}
 
-\subsection{Integration and Operating Procedure}\label{sec:procedure}
-\owner{All}
-\begin{enumerate}
-  \item \todo{Step 1}
-  \item \todo{Step 2}
-\end{enumerate}
+\figtwo{torque load cell.PNG}{Torque Measurement}{density load cell.PNG}{Density Measurement}{Measurement Operations}{main concept}.
+
+
+\subsection{Hardware Subsystem}\label{sec:hw-dc}
+
+\subsubsection{Concept of operation}
+
+The hardware follows the strain-controlled cylindrical Couette design of the open-source rheometer by Erni et al.\ (Scientific Reports 14, 30187, 2024). A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The cup is free to rotate slightly about the same axis, and a tab on the cup presses on a beam load cell fixed to the base. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature, and viscosity is computed as shear stress divided by shear rate. Shear rate follows from the rotation speed and the cylinder geometry, and shear stress follows from the measured torque.
+
+\subsubsection{Measured variables}
+
+\begin{vtab}{Measured variables and sensors}{hw-variables}{3}
+\vhead Variable & Sensor & Purpose \rr
+Reaction torque & Beam load cell (\SI{1}{\kg}) + HX711 amplifier & Primary measurement. Torque gives shear stress through the cylinder geometry. The raw reading is converted to \si{\newton\metre} with a calibration constant found using known weights or a fluid of known viscosity. \rr
+Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Sets the shear rate. The speed must be known and steady during each measurement step. \rr
+Fluid temperature & DS18B20 waterproof probe & Viscosity depends strongly on temperature, so every test is logged with the temperature to make results comparable. \rr
+\end{vtab}
+
