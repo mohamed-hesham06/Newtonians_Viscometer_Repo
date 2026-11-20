@@ -6,15 +6,15 @@ The instrument is built on a beech wooden base, chosen because it is rigid, inex
 The base carries the liquid cup, the second load cell and the electronics, and it is heavy enough to keep the instrument stable while the motor runs. 
 An aluminum stand rises from the base and holds a horizontal arm above the cup, which supports the motor assembly, the torque load 
 cell and the display. Aluminum was selected for its stiffness-to-weight ratio and because it will not corrode in contact with liquid spills. 
-The arm is positioned so that the spindle hangs at the centre of the cup, and the cup sits in a fixed location on the base 
-so that the gap between the spindle and the cup wall is the same in every test. The CAD assembly is presented in \cref{fig:assembly}.
+The arm is positioned so that the spindle hangs at the centre of the cup, and the cup sits in a locating holder on the density load cell platform, which is rigidly fixed to the base,
+so that the gap between the spindle and the cup wall is the same in every test. The cell is tared before each test. The CAD assembly is presented in \cref{fig:assembly}.
 
 \fig[0.6\linewidth]{viscometer assembly.PNG}{Viscometer Assembly}{assembly}
 
 The motor sits in a 3D-printed cap that is supported by two ball bearings, one at each end of the housing. 
 Using two bearings keeps the housing centred on the spindle axis, so it can turn freely without wobbling or tilting, and this keeps bearing 
-friction, the main mechanical source of error in the torque reading, as low as possible. The lever is also 3D-printed, so its length can 
-be changed easily during testing. Three stainless steel spindles of different sizes are provided so that the torque stays within the load cell’s 
+friction, the main mechanical source of error in the torque reading, as low as possible. The lever is also 3D-printed, so alternative lengths can 
+be printed easily if needed during testing. Three stainless steel spindles of different sizes are provided so that the torque stays within the load cell’s 
 range for both thin and thick liquids, and stainless steel is easy to clean between tests. The main concept of operation is shown in \cref{fig:main concept}.
 
 \figtwo{torque load cell.PNG}{Torque Measurement}{density load cell.PNG}{Density Measurement}{Measurement Operations}{main concept}
@@ -24,7 +24,7 @@ range for both thin and thick liquids, and stainless steel is easy to clean betw
 
 \subsubsection{Concept of operation}
 
-The hardware follows a strain-controlled cylindrical Couette design. A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The motor is free to rotate slightly about the same axis, the arm on the motor presses on a beam load cell fixed to the stand. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature.
+The hardware follows a speed-controlled cylindrical Couette design. A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The motor is free to rotate slightly about the same axis, the arm on the motor presses on a beam load cell fixed to the stand. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature.
 Viscosity is then computed using the microcontroller and displayed.
 
 \subsubsection{Measured variables}
@@ -32,7 +32,9 @@ Viscosity is then computed using the microcontroller and displayed.
 \begin{vtab}{Measured variables and sensors}{measured}{3}
 \vhead Variable & Sensor & Purpose \rr
 Reaction torque & Beam load cell (1\,kg) + HX711 amplifier &
-  \vbul{Measures torque and force to calculate density and viscosity} \rr
+  \vbul{Measures the reaction force; torque is $F \cdot \ell$ \\ Used to calculate dynamic viscosity} \rr
+Liquid mass & Beam load cell (1\,kg) + HX711 amplifier &
+  \vbul{Measures the mass of the liquid in the cup \\ With the known filled volume, gives density for kinematic viscosity} \rr
 Rotation speed & LM393 slot sensor with 20-slot encoder wheel &
   \vbul{Measures speed of motor \\
         The speed must be known and steady during each measurement step} \rr
