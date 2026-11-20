@@ -15,7 +15,7 @@ The motor sits in a 3D-printed cap that is supported by two ball bearings, one a
 Using two bearings keeps the housing centred on the spindle axis, so it can turn freely without wobbling or tilting, and this keeps bearing 
 friction, the main mechanical source of error in the torque reading, as low as possible. The lever is also 3D-printed, so its length can 
 be changed easily during testing. Three stainless steel spindles of different sizes are provided so that the torque stays within the load cell’s 
-range for both thin and thick liquids, and stainless steel is easy to clean between tests. The main concept of operation is shown in \cref{fig:main concept}
+range for both thin and thick liquids, and stainless steel is easy to clean between tests. The main concept of operation is shown in \cref{fig:main concept}.
 
 \figtwo{torque load cell.PNG}{Torque Measurement}{density load cell.PNG}{Density Measurement}{Measurement Operations}{main concept}.
 
@@ -28,10 +28,16 @@ The hardware follows the strain-controlled cylindrical Couette design of the ope
 
 \subsubsection{Measured variables}
 
-\begin{vtab}{Measured variables and sensors}{hw-variables}{3}
+\begin{vtab}{Measured variables and sensors}{measured}{3}
 \vhead Variable & Sensor & Purpose \rr
-Reaction torque & Beam load cell (\SI{1}{\kg}) + HX711 amplifier & Primary measurement. Torque gives shear stress through the cylinder geometry. The raw reading is converted to \si{\newton\metre} with a calibration constant found using known weights or a fluid of known viscosity. \rr
-Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Sets the shear rate. The speed must be known and steady during each measurement step. \rr
-Fluid temperature & DS18B20 waterproof probe & Viscosity depends strongly on temperature, so every test is logged with the temperature to make results comparable. \rr
+Reaction torque & Beam load cell (1\,kg) + HX711 amplifier &
+  \vbul{Primary measurement \\
+        Torque gives shear stress through the cylinder geometry \\
+        Raw reading is converted to N\,m with a calibration constant found using known weights or a fluid of known viscosity} \rr
+Rotation speed & LM393 slot sensor with 20-slot encoder wheel &
+  \vbul{Sets the shear rate \\
+        Speed must be known and steady during each measurement step} \rr
+Fluid temperature & DS18B20 waterproof probe &
+  \vbul{Viscosity depends strongly on temperature \\
+        Every test is logged with the temperature so results are comparable} \rr
 \end{vtab}
-

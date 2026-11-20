@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  20 NOV 2026 09:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  20 NOV 2026 09:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -826,6 +826,9 @@ Package cleveref Info: `listings' support loaded on input line 3131.
 \vcw=\dimen338
 \vcn=\count410
 \bomthick=\skip86
+\bomgh=\skip87
+\bomgdy=\skip88
+\bomrowh=\skip89
 (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
@@ -1020,15 +1023,15 @@ Package rerunfilecheck Info: File `proposal.out' has not changed.
 (rerunfilecheck)             Checksum: F312F1A3CB3116DD12BC7FB0F1FF55BF;1507.
  ) 
 Here is how much of TeX's memory you used:
- 38383 strings out of 467871
- 806045 string characters out of 5413984
- 1380274 words of memory out of 5000000
- 66680 multiletter control sequences out of 15000+600000
+ 38387 strings out of 467871
+ 806062 string characters out of 5413984
+ 1380360 words of memory out of 5000000
+ 66684 multiletter control sequences out of 15000+600000
  695385 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,20n,108p,1099b,1093s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb>
-Output written on "c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.pdf" (3 pages, 3728387 bytes).
+Output written on "c:\Users\mohamed hesham\OneDrive\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\proposal.pdf" (3 pages, 3727785 bytes).
 PDF statistics:
  143 PDF objects out of 1000 (max. 8388607)
  20 named destinations out of 1000 (max. 500000)
