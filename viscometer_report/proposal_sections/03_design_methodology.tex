@@ -24,14 +24,15 @@ range for both thin and thick liquids, and stainless steel is easy to clean betw
 
 \subsubsection{Concept of operation}
 
-The hardware follows the strain-controlled cylindrical Couette design of the open-source rheometer by Erni et al.\ (Scientific Reports 14, 30187, 2024). A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The cup is free to rotate slightly about the same axis, and a tab on the cup presses on a beam load cell fixed to the base. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature, and viscosity is computed as shear stress divided by shear rate. Shear rate follows from the rotation speed and the cylinder geometry, and shear stress follows from the measured torque.
+The hardware follows a strain-controlled cylindrical Couette design. A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The motor is free to rotate slightly about the same axis, the arm on the motor presses on a beam load cell fixed to the Stand. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature.
+Viscosity is then computed using the micro controller and displayed.
 
 \subsubsection{Measured variables}
 
 \begin{vtab}{Measured variables and sensors}{hw-variables}{3}
 \vhead Variable & Sensor & Purpose \rr
-Reaction torque & Beam load cell (\SI{1}{\kg}) + HX711 amplifier & Primary measurement. Torque gives shear stress through the cylinder geometry. The raw reading is converted to \si{\newton\metre} with a calibration constant found using known weights or a fluid of known viscosity. \rr
-Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Sets the shear rate. The speed must be known and steady during each measurement step. \rr
+Reaction torque & Beam load cell (\SI{1}{\kg}) + HX711 amplifier & Measures torque and mass to calculate density and viscosity \rr
+Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Measures Speed of motor. The speed must be known and steady during each measurement step. \rr
 Fluid temperature & DS18B20 waterproof probe & Viscosity depends strongly on temperature, so every test is logged with the temperature to make results comparable. \rr
 \end{vtab}
 
