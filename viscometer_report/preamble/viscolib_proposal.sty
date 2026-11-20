@@ -12,13 +12,16 @@
 \ProcessOptions\relax
 
 %% ---------- Page & fonts ----------
-\RequirePackage[a4paper,margin=2.2cm]{geometry}
+\RequirePackage[a4paper,left=1.6cm,right=1.6cm,top=1.55cm,bottom=1.45cm,headsep=7pt,footskip=17pt]{geometry}
+%  top    = distance from page top to the first line of body text (smaller = text closer to the header line)
+%  bottom = distance from page bottom to the last line of body text (smaller = text runs further down)
+%  headsep = gap between the header rule and the body;  footskip = gap between body bottom and the page number
 \RequirePackage[T1]{fontenc}
 \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
 \RequirePackage[expansion=false]{microtype}
 \RequirePackage[table,dvipsnames]{xcolor}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.4em}   % space between paragraphs (was 0.55em)
+\setlength{\parskip}{0.35em}   % space between paragraphs (was 0.55em)
 
 %% ---------- Colours (match the course brief) ----------
 \definecolor{vOrange}{HTML}{E8702A}
@@ -55,13 +58,13 @@
 \titleformat{\subsubsection}{\normalsize\bfseries\color{vSubHeading}}{\thesubsubsection}{0.6em}{}
 %  ---- VERTICAL SPACING (tweak the numbers here) -------------------------------
 %  \titlespacing*{cmd}{left}{space ABOVE the heading}{space BELOW the heading}
-\titlespacing*{\section}{0pt}{0.9em}{0.3em}
-\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
-\titlespacing*{\subsubsection}{0pt}{0.5em}{0.15em}
-\newcommand{\vstretch}{1.05}   % table row height factor (was 1.15 / 1.35); 1 = tightest
+\titlespacing*{\section}{0pt}{0.5em}{0.1em}
+\titlespacing*{\subsection}{0pt}{0.4em}{0.05em}
+\titlespacing*{\subsubsection}{0pt}{0.3em}{0.05em}
+\newcommand{\vstretch}{1.03}   % table row height factor (was 1.15 / 1.35); 1 = tightest
 %  Table font = the Gantt chart's rendered text size (\scriptsize scaled by \resizebox in 02_project_plan.tex = about 9.3pt).
 %  Change the two numbers to resize the text in ALL tables at once.
-\newcommand{\vtabfont}{\fontsize{9.3}{11}\selectfont}
+\newcommand{\vtabfont}{\fontsize{9}{10.6}\selectfont}
 \newcommand{\vtabsep}{4pt}   % left/right cell padding in tables (LaTeX default is 6pt)
 %  space around figures/tables (floats) and displayed equations
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}

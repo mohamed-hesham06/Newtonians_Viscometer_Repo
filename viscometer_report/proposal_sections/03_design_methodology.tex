@@ -4,7 +4,7 @@
 \subsection{Mechanical Design}\label{sec:mech}
 The instrument is built on a beech wooden base, chosen because it is rigid, inexpensive, easy to machine and electrically insulating. 
 The base carries the liquid cup, the second load cell and the electronics, and it is heavy enough to keep the instrument stable while the motor runs. 
-A pair of aluminum stands rises from the base and holds a horizontal arm above the cup, which supports the motor assembly, the torque load 
+An aluminum stand rises from the base and holds a horizontal arm above the cup, which supports the motor assembly, the torque load 
 cell and the display. Aluminum was selected for its stiffness-to-weight ratio and because it will not corrode in contact with liquid spills. 
 The arm is positioned so that the spindle hangs at the centre of the cup, and the cup sits in a fixed location on the base 
 so that the gap between the spindle and the cup wall is the same in every test. The CAD assembly is presented in \cref{fig:assembly}.
@@ -17,21 +17,26 @@ friction, the main mechanical source of error in the torque reading, as low as p
 be changed easily during testing. Three stainless steel spindles of different sizes are provided so that the torque stays within the load cell’s 
 range for both thin and thick liquids, and stainless steel is easy to clean between tests. The main concept of operation is shown in \cref{fig:main concept}.
 
-\figtwo{torque load cell.PNG}{Torque Measurement}{density load cell.PNG}{Density Measurement}{Measurement Operations}{main concept}.
+\figtwo{torque load cell.PNG}{Torque Measurement}{density load cell.PNG}{Density Measurement}{Measurement Operations}{main concept}
 
 
 \subsection{Hardware Subsystem}\label{sec:hw-dc}
 
 \subsubsection{Concept of operation}
 
-The hardware follows a strain-controlled cylindrical Couette design. A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The motor is free to rotate slightly about the same axis, the arm on the motor presses on a beam load cell fixed to the Stand. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature.
-Viscosity is then computed using the micro controller and displayed.
+The hardware follows a strain-controlled cylindrical Couette design. A motor rotates the inner cylinder at a controlled speed inside a fluid-filled cup. The motor is free to rotate slightly about the same axis, the arm on the motor presses on a beam load cell fixed to the stand. The load cell measures the reaction torque, the controller records it together with the rotation speed and the fluid temperature.
+Viscosity is then computed using the microcontroller and displayed.
 
 \subsubsection{Measured variables}
 
 \begin{vtab}{Measured variables and sensors}{measured}{3}
 \vhead Variable & Sensor & Purpose \rr
-Reaction torque & Beam load cell (\SI{1}{\kg}) + HX711 amplifier & Measures torque and mass to calculate density and viscosity \rr
-Rotation speed & LM393 slot sensor with 20-slot encoder wheel & Measures Speed of motor. The speed must be known and steady during each measurement step. \rr
-Fluid temperature & DS18B20 waterproof probe & Viscosity depends strongly on temperature, so every test is logged with the temperature to make results comparable. \rr
+Reaction torque & Beam load cell (1\,kg) + HX711 amplifier &
+  \vbul{Measures torque and force to calculate density and viscosity} \rr
+Rotation speed & LM393 slot sensor with 20-slot encoder wheel &
+  \vbul{Measures speed of motor \\
+        The speed must be known and steady during each measurement step} \rr
+Fluid temperature & DS18B20 waterproof probe &
+  \vbul{Viscosity depends strongly on temperature \\
+        Every test is logged with the temperature to make results comparable} \rr
 \end{vtab}

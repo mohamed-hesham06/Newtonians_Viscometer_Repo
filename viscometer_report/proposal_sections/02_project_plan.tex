@@ -1,7 +1,7 @@
 % !TEX root = ../proposal.tex
 \section{Project Organisation and Timeline}\label{sec:plan}
 \subsection{Team Structure}
-The team is divided into four subteams (\cref{tab:subteams}).
+The team is divided into three subteams (\cref{tab:subteams}).
 
 \newcommand{\names}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
 \begin{vtab}{Subteam responsibilities}{subteams}{3}
@@ -32,8 +32,8 @@ Hardware \& Firmware & \names{Abdelrahman ELgamal\\Abdelrahman Samy} &
   \gmid}
 
 \begin{figure}[H]\centering
-\resizebox{\linewidth}{!}{%
-\begin{ganttchart}[hgrid,vgrid,x unit=1.4cm,y unit title=0.4cm,y unit chart=0.34cm,
+\resizebox{0.88\linewidth}{!}{%
+\begin{ganttchart}[hgrid,vgrid,x unit=1.4cm,y unit title=0.36cm,y unit chart=0.27cm,
   title/.append style={fill=vNavy},title label font=\color{white}\scriptsize,
   bar label font=\scriptsize,
   canvas/.append style={draw=gray}]{1}{7}
@@ -45,13 +45,13 @@ Hardware \& Firmware & \names{Abdelrahman ELgamal\\Abdelrahman Samy} &
   \gtask{Error Sources and Limitations}{4}{5}\\
   \gtask{Uncertainty analysis}{6}{7}\\
   \gteam{Mechanical}\\
-  \gtask{Conceptual Skecth}{1}{1}\\
+  \gtask{Conceptual Sketch}{1}{1}\\
   \gtask{Detailed CAD Design}{4}{6}\\
   \gtask{Assembly, alignment, testing}{6}{7}\\
   \gteam{Hardware \& Firmware}\\
   \gtask{Algorithm and code}{1}{5}\\
   \gtask{Component Selection}{1}{4}\\
-  \gtask{Schematic Deisgn}{5}{7}\\
+  \gtask{Schematic Design}{5}{7}\\
   \gtask{Testing}{6}{7}
 \end{ganttchart}}
 \caption{Project timeline by subteam. Weeks 2--3 (grey) are midterm weeks with no work scheduled.}\label{fig:gantt}
