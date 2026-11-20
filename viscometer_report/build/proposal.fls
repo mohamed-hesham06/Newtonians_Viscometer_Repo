@@ -398,11 +398,6 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
-INPUT .\proposal_sections\02_project_plan.tex
-INPUT .\proposal_sections\02_project_plan.tex
-INPUT .\proposal_sections\02_project_plan.tex
-INPUT .\proposal_sections\02_project_plan.tex
-INPUT proposal_sections\02_project_plan.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
@@ -428,6 +423,11 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.fd
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ts1-lmr9.tfm
+INPUT .\proposal_sections\02_project_plan.tex
+INPUT .\proposal_sections\02_project_plan.tex
+INPUT .\proposal_sections\02_project_plan.tex
+INPUT .\proposal_sections\02_project_plan.tex
+INPUT proposal_sections\02_project_plan.tex
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr8.tfm
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx8.tfm
 INPUT .\proposal_sections\03_design_methodology.tex
