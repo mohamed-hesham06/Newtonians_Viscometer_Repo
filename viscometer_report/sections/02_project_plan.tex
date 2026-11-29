@@ -4,16 +4,16 @@
 \subsection{Team Structure}
 The team is divided into four subteams (\cref{tab:subteams}).
 
+\newcommand{\names}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
 \begin{vtab}{Subteam responsibilities}{subteams}{3}
 \vhead Subteam & Members & Responsibility \rr
-R\&D & \tbd &
+R\&D & \names{Mohamed Zein\\Maya Elmekky} &
   \vbul{Theory and principle selection \\ Uncertainty analysis \\ Validity-regime checks} \rr
-Mechanical & \tbd &
+Mechanical & \names{Mohamed Hesham\\Ibrahim Nour} &
   \vbul{Frame and rotating/falling parts \\ Fabrication \\ Alignment} \rr
-Hardware & \tbd &
-  \vbul{Sensors \\ Motor/driver and power \\ Display wiring} \rr
-Firmware & \tbd &
-  \vbul{Acquisition and calibration \\ Computation of $\mu$ and $\nu$ \\ User interface} \rr
+Hardware \& Firmware & \names{Abdelrahman ELgamal\\Abdelrahman Samy} &
+  \vbul{Sensors \\ Motor/driver and power \\ Display wiring \\ Acquisition and calibration} \rr
+
 \end{vtab}
 
 \subsection{Timeline}
@@ -42,17 +42,18 @@ Firmware & \tbd &
   \gantttitle{1}{1}\gantttitle[title/.append style={fill=gray!65}]{2}{1}\gantttitle[title/.append style={fill=gray!65}]{3}{1}%
   \gantttitle{4}{1}\gantttitle{5}{1}\gantttitle{6}{1}\gantttitle{7}{1}\\
   \gteam{R\&D}\\
-  \gtask{Theory and uncertainty analysis}{1}{5}\\
-  \gtask{Results analysis}{6}{7}\\
+  \gtask{Device Concept and equations}{1}{4}\\
+  \gtask{Error Sources and Limitations}{4}{5}\\
+  \gtask{Uncertainty analysis}{6}{7}\\
   \gteam{Mechanical}\\
-  \gtask{Design, CAD and fabrication}{1}{5}\\
-  \gtask{Assembly, alignment, testing}{5}{7}\\
-  \gteam{Hardware}\\
-  \gtask{Circuit design and build}{1}{4}\\
-  \gtask{Sensor calibration, testing}{5}{7}\\
-  \gteam{Firmware}\\
+  \gtask{Conceptual Skecth}{1}{1}\\
+  \gtask{Detailed CAD Design}{4}{6}\\
+  \gtask{Assembly, alignment, testing}{6}{7}\\
+  \gteam{Hardware \& Firmware}\\
   \gtask{Algorithm and code}{1}{5}\\
-  \gtask{Calibration and final tuning}{5}{7}
+  \gtask{Component Selection}{1}{4}\\
+  \gtask{Schematic Deisgn}{5}{7}\\
+  \gtask{Testing}{6}{7}
 \end{ganttchart}}
 \caption{Project timeline by subteam. Weeks 2--3 (grey) are midterm weeks with no work scheduled.}\label{fig:gantt}
 \end{figure}

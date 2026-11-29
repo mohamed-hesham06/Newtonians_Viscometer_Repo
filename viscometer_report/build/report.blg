@@ -1,48 +1,46 @@
-This is BibTeX, Version 0.99e
+This is BibTeX, Version 0.99e (TeX Live 2026)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: report.aux
-Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
-Reallocating 'name_of_file' (item size: 1) to 5 items.
 Database file #1: refs.bib
-You've used 2 entries,
+You've used 1 entry,
             1876 wiz_defined-function locations,
-            490 strings with 3674 characters,
-and the built_in function-call counts, 483 in all, are:
-= -- 51
-> -- 8
+            484 strings with 3622 characters,
+and the built_in function-call counts, 331 in all, are:
+= -- 36
+> -- 4
 < -- 0
-+ -- 4
-- -- 2
-* -- 28
-:= -- 72
-add.period$ -- 3
-call.type$ -- 2
-change.case$ -- 2
++ -- 2
+- -- 1
+* -- 21
+:= -- 50
+add.period$ -- 1
+call.type$ -- 1
+change.case$ -- 1
 chr.to.int$ -- 0
-cite$ -- 2
-duplicate$ -- 26
-empty$ -- 51
-format.name$ -- 2
-if$ -- 118
+cite$ -- 1
+duplicate$ -- 17
+empty$ -- 31
+format.name$ -- 1
+if$ -- 79
 int.to.chr$ -- 0
-int.to.str$ -- 2
-missing$ -- 3
-newline$ -- 10
-num.names$ -- 2
-pop$ -- 7
+int.to.str$ -- 1
+missing$ -- 1
+newline$ -- 6
+num.names$ -- 1
+pop$ -- 2
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 15
+skip$ -- 14
 stack$ -- 0
 substring$ -- 32
-swap$ -- 10
+swap$ -- 9
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 5
-width$ -- 3
-write$ -- 22
+while$ -- 4
+width$ -- 2
+write$ -- 12
