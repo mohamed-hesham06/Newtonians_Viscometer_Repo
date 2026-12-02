@@ -10,6 +10,8 @@ enum class State { IDLE, SELECT, WEIGH, READ_T_START, START_MOTOR,
 
 enum class Spindle : uint8_t { SPINDLE_L = 0, SPINDLE_M = 1, SPINDLE_H = 2 };
 
+enum class Quality { OK, OUT_OF_RANGE, TURBULENT, SENSOR_DISAGREE, TEMP_DRIFT, TIMEOUT, ABORTED };
+
 struct TorqueEstimate {
   float    nmm;     // torque estimate [N*mm]
   float    sigma;   // 1-sigma uncertainty [N*mm]
