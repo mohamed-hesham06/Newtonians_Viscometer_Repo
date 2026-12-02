@@ -8,6 +8,8 @@ enum class Quality { OK, OUT_OF_RANGE, TURBULENT, SENSOR_DISAGREE, TIMEOUT, ABOR
 enum class State { IDLE, SELECT, WEIGH, READ_T_START, START_MOTOR,
                    WAIT_STABLE, AVG_TORQUE, STOP_MOTOR, COMPUTE, SHOW, ERROR };
 
+enum class Spindle : uint8_t { SPINDLE_L = 0, SPINDLE_M = 1, SPINDLE_H = 2 };
+
 struct TorqueEstimate {
   float    nmm;     // torque estimate [N*mm]
   float    sigma;   // 1-sigma uncertainty [N*mm]
@@ -28,6 +30,7 @@ struct Measurement {
   float densityGcc;
   float tempStartC, tempEndC;
   float rpm;
+  Spindle spindle;      // which spindle was used
   float torqueCurrentNmm, torqueLoadNmm, torqueFusedNmm, torqueSigma, chi;
   float dynamicCP;      // cP
   float kinematicCST;   // cSt
