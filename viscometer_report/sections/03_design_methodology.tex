@@ -1,17 +1,134 @@
+
 % !TEX root = ../report.tex
 \section{Design and Methodology}\label{sec:design}
 
 \subsection{Measurement Principle and Governing Equations}\label{sec:principle}
 \owner{R\&D}
-\todo{Describe the chosen principle and derive the working equation for $\mu$. Kinematic viscosity requires the fluid density, so explain how $\rho$ is measured: $\kin=\dyn/\rho$ from \cref{eq:newton}.}
-\begin{equation}\label{eq:working}
-  \dyn = \text{(working equation)}
+
+\subsubsection{Viscosity and Couette Flow}
+For a Newtonian fluid, shear stress $\tau$ is proportional to the shear rate $\dot{\gamma}$, with
+dynamic viscosity $\dyn$ as the proportionality constant:
+\begin{equation}\label{eq:newton}
+    \tau=\dyn\dot{\gamma},
+    \qquad
+    \dyn=\frac{\tau}{\dot{\gamma}}
 \end{equation}
+Dynamic viscosity measures resistance to shear and is expressed in \si{\pascal\second}. Kinematic
+viscosity accounts for fluid density, $\kin=\dyn/\rho$, and is expressed in \si{\meter\squared\per\second}.
+The common engineering units are the centipoise and centistoke, where
+\SI{1}{\pascal\second} $=$ \SI{1000}{\cP} and \SI{1}{\meter\squared\per\second} $=$ \SI{e6}{\cSt}.
+
+The viscometer operates using Couette flow, in which an inner spindle of radius $R_1$ rotates at
+angular velocity $\omega$ inside a stationary outer cup of radius $R_2$. Assuming steady, laminar
+flow of a Newtonian fluid, with no slip at the walls and negligible end effects (treated in
+\cref{sec:errors}), solving the tangential momentum equation with $v_\theta(R_1)=\omega R_1$ and
+$v_\theta(R_2)=0$ gives the velocity distribution
+\begin{equation}\label{eq:velocity}
+    v_\theta(r)=
+    \frac{\omega R_1^2}{R_2^2-R_1^2}
+    \left(\frac{R_2^2}{r}-r\right)
+\end{equation}
+The corresponding shear rate and shear stress distributions are
+\begin{equation}\label{eq:flow_parameters}
+    \dot{\gamma}(r)=
+    \frac{2\omega R_1^2R_2^2}
+    {(R_2^2-R_1^2)r^2},
+    \qquad
+    \tau(r)=\frac{\Gamma}{2\pi Lr^2}
+\end{equation}
+where $\Gamma$ is the torque transmitted through the fluid and $L$ is the immersed spindle length.
+Both fall as $1/r^2$, so they are highest at the spindle surface.
+
+\subsubsection{Margules Equation and Measurement Equations}
+At the spindle surface ($r=R_1$), the wall shear stress and shear rate are
+$\tau_1=\Gamma/(2\pi LR_1^2)$ and $\dot{\gamma}_1=2\omega R_2^2/(R_2^2-R_1^2)$. Their ratio gives
+the Margules equation, which is the working equation of the viscometer:
+\begin{equation}\label{eq:working}
+    \dyn=
+    \frac{\Gamma}{4\pi L\omega}
+    \left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right)
+\end{equation}
+For convenience, the spindle geometry is grouped into a constant $G$:
+\begin{equation}\label{eq:G}
+    G=\frac{1}{4\pi L}
+    \left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right),
+    \qquad
+    \dyn=G\frac{\Gamma}{\omega}
+\end{equation}
+The remaining measurement quantities are obtained as follows:
+\begin{equation}\label{eq:measurements}
+    \Gamma=F\ell,
+    \qquad
+    \omega=\frac{2\pi N}{60},
+    \qquad
+    \rho=\frac{m}{V},
+    \qquad
+    \kin=\frac{\dyn}{\rho}
+\end{equation}
+Here, $F$ is the reaction force measured by the load cell, $\ell$ is its lever-arm length, $N$ is
+the actual spindle speed in rpm measured by the encoder, and $m/V$ gives the fluid density using the
+second load cell and the known sample volume. The speed used in the viscosity calculation is the
+measured speed rather than the motor's commanded setpoint.
+
+\subsubsection{Spindle Geometry and Operating Ranges}
+Water and honey have nominal dynamic viscosities of approximately \SI{1}{\milli\pascal\second} and
+\SI{10}{\pascal\second}, respectively, a difference of four orders of magnitude. Interchangeable
+spindle geometries are therefore used to keep the torque within a suitable measurement range.
+
+A smaller geometric constant $G$ produces a larger torque for a given viscosity and speed.
+Spindle~A therefore uses a large radius, long immersed length, and narrow gap to improve torque
+sensitivity for water. Spindle~B provides an intermediate geometry for medium-viscosity fluids,
+while Spindle~C uses a smaller radius and wider gap to limit torque when measuring highly viscous
+fluids. The selected geometries and initial operating ranges are shown in \cref{tab:ranges}.
+
+\begin{vtab}{Spindle geometries and expected operating ranges}{ranges}{5}
+\vhead Spindle & $R_1/R_2/L$ (mm) & $G$ (\si{\meter^{-3}}) & Speed (rpm) & Torque (\si{\milli\newton\meter}) \rr
+A (water) & 24 / 25 / 80 & 135 & 30--60 & 0.023--0.046 \rr
+B (glycerin, oil) & 15 / 25 / 60 & 3773 & 10--60 & 0.28--1.67 \rr
+C (honey) & 7 / 25 / 60 & 24945 & 2--10 & 0.084--0.42 \rr
+\end{vtab}
+
+\noindent Torque estimates use nominal dynamic viscosities of \SI{1}{\milli\pascal\second} for water,
+\SI{1}{\pascal\second} for the medium-viscosity range, and \SI{10}{\pascal\second} for honey. Actual
+values depend on the fluid and its temperature. The DC motor has a maximum rated speed of
+\SI{77}{rpm}, and all selected operating ranges remain below this limit, which leaves headroom for
+speed control through the motor driver. Encoder feedback is used to regulate and measure the actual
+rotational speed. The flow-regime limits for each spindle are checked in \cref{sec:validity}.
+
+\subsubsection{Calibration Approach}
+The instrument is calibrated using known torques and a reference fluid:
+\begin{enumerate}
+    \item \textbf{Load-cell calibration:} Known masses are suspended from a thread wrapped around a
+    pulley of radius $r$ attached to the calibration shaft, giving an applied torque
+    $\Gamma_{\mathrm{cal}}=mgr$. Five to eight points are recorded, and a linear relationship between
+    torque and sensor reading $s$ is fitted:
+    \[
+        \Gamma=ks+\Gamma_0
+    \]
+    The calibration coefficients are stored in the firmware. When the complete assembly is calibrated
+    directly in torque, the lever arm is already accounted for and must not be applied again.
+
+    \item \textbf{Zero and tare:} The spindle is rotated in air at each operating speed to measure
+    bearing and seal friction. These readings are subtracted from fluid-loaded readings to obtain the
+    net fluid torque.
+
+    \item \textbf{Reference-fluid calibration:} A fluid of known viscosity is measured at a controlled
+    temperature, and a correction factor
+    \[
+        C_{\mathrm{ref}}=\frac{\dyn_{\mathrm{ref}}}{\dyn_{\mathrm{meas}}}
+    \]
+    is applied to subsequent measurements after verification over the intended operating range. A
+    second reference fluid is used to check the calibration at a different viscosity.
+
+    \item \textbf{Temperature measurement:} Fluid temperature is recorded during every test so that the
+    measured viscosity can be compared with reference values at the corresponding temperature.
+\end{enumerate}
 
 \subsection{Mechanical Design}\label{sec:mech}
 \owner{Mechanical}
-\figwrap[r]{0.42\linewidth}{mech_assembly.png}{Mechanical assembly.}{assembly}
-Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled. Wrapped figures are placed with the \verb|\figwrap| command, which lets text flow around the image. Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled. \todo{Replace this paragraph.}
+%\figwrap[r]{0.42\linewidth}{mech_assembly.png}{Mechanical assembly.}{assembly}
+\todo{Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled.
+Replace this paragraph.}
 
 \subsection{Hardware and Electronics}\label{sec:hw}
 \owner{Hardware}
@@ -20,7 +137,8 @@ Describe the structure, dimensions, materials, and how transparent and opaque fl
 
 \subsection{Firmware and Signal Processing}\label{sec:fw}
 \owner{Firmware}
-\todo{Acquisition, calibration, conversion to $\mu$ and $\nu$, display logic, flowchart. Full code goes in the appendix.}
+\todo{Acquisition, calibration, conversion to $\dyn$ and $\kin$, display logic, flowchart. Full code goes
+in the appendix.}
 
 \subsection{Integration and Operating Procedure}\label{sec:procedure}
 \owner{All}

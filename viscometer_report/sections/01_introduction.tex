@@ -1,12 +1,22 @@
 % !TEX root = ../report.tex
 \section{Introduction}\label{sec:intro}
 \owner{R\&D}
-\subsection{Purpose and Objectives}
-\todo{State the aim: a portable, low-cost viscometer for Newtonian liquids (transparent and opaque), displaying T, rpm or m/s, $\mu$ in cP and $\nu$ in cSt.}
+\subsection{Purpose}
+The purpose of this project is to design, build, and test a low-cost, portable rotational
+viscometer that measures the dynamic and kinematic viscosity of Newtonian liquids, from water to
+honey, whether transparent or opaque, and to evaluate its accuracy and validity limits through
+experiments and uncertainty analysis.
 
-\subsection{Background on Viscosity Measurement}
-Newton's law of viscosity relates shear stress to velocity gradient:
-\begin{equation}\label{eq:newton}
-  \tau = \dyn\,\frac{\dd u}{\dd y}, \qquad \kin = \frac{\dyn}{\rho}.
-\end{equation}
-Existing methods are reviewed in \cite{white}. \todo{Short review: capillary, falling-ball, rotational; why our principle was chosen.}
+\subsection{Objectives}\label{sec:objectives}
+\begin{itemize}
+  \item Design a rotational viscometer based on Couette flow and the Margules equation.
+  \item Measure torque, rotational speed, temperature, and density, and display dynamic viscosity
+        (\si{\cP}) and kinematic viscosity (\si{\cSt}) as explicit numerical values.
+  \item Cover a wide viscosity range using interchangeable spindles and variable speed.
+  \item Identify the limits of valid operation (laminar flow, Taylor--Couette instability) and
+        check them during measurement.
+  \item Calibrate the device and test it with water, glycerin, and an opaque oil, comparing the
+        results with known values.
+  \item Quantify the accuracy, precision, and repeatability through uncertainty analysis.
+  \item Keep the design portable, safe, and cost-effective.
+\end{itemize}
