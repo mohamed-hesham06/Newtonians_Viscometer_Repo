@@ -1,7 +1,15 @@
 #pragma once
-// Motor control: start(rpm), stop(), getRpm()
+// Motor control with closed-loop speed
 // OWNER: (write your name here)
-#include "types.h"
-#include "config.h"
+#include <stdint.h>
 
-// TODO: declare the public interface for motor
+namespace Motor {
+  void  begin();               // outputs off
+  void  start(float rpm);      // set the output-shaft target speed
+  void  stop();                // immediate, safe to call at any time
+  void  update();              // speed loop, call every loop
+  bool  isRunning();
+  bool  isStalled();           // commanded to run but no encoder motion
+  float getRpm();              // measured output-shaft speed
+  float getDuty();             // 0..1, for supply-side current correction
+}

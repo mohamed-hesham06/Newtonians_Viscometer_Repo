@@ -1,7 +1,14 @@
 #pragma once
-// Encoder/hall index, angle binning, whole-revolution windows
+// Encoder counting and whole-revolution windows
 // OWNER: (write your name here)
-#include "types.h"
-#include "config.h"
+#include <stdint.h>
 
-// TODO: declare the public interface for rev_sync
+namespace RevSync {
+  void     begin();             // attaches the encoder interrupt
+  void     update();
+  void     resetWindow();       // next window starts at the next rev boundary
+  uint32_t revCount();          // completed revs since resetWindow()
+  bool     windowComplete();    // revCount() >= REVS_TO_AVERAGE
+  uint32_t lastRevPeriodUs();   // 0 if unknown
+  float    rpm();               // 0 if the shaft is not moving
+}
