@@ -2,7 +2,7 @@
 
 Pure math and logic for the viscometer. **No hardware, no Arduino calls, no `delay()`, no dynamic memory.** Everything here compiles and runs on a PC, so it can be unit-tested with `pio test -e native`.
 
-**Owner:** Mohamed Zein. Ask before changing a function signature.
+**Owner:** Mohamed Zein.
 
 ## 1. Files at a glance
 
