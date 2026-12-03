@@ -92,8 +92,8 @@ Quality checkValidity(const Measurement& m) {
   const float ta = taylorNumber(m.rpm, m.kinematicCST, m.spindle);
   if (isnan(ta) || ta > TAYLOR_SAFETY * TAYLOR_CRITICAL) return Quality::TURBULENT;
 
-  // 5. The two torque sensors must agree
-  if (m.chi > CHI_MAX) return Quality::SENSOR_DISAGREE;
+  // 5. Both torque sensors must be present and agree
+  if (m.torqueSources < 2 || m.chi > CHI_MAX) return Quality::SENSOR_DISAGREE;
 
   // 6. Temperature must be steady during the run
   if (fabsf(m.tempEndC - m.tempStartC) > TEMP_DRIFT_MAX_C) return Quality::TEMP_DRIFT;
