@@ -1,7 +1,12 @@
 #pragma once
-// Current-sense torque estimate (INA226/ACS712) -> TorqueEstimate
+// INA219 current-sense torque estimate
 // OWNER: (write your name here)
 #include "types.h"
-#include "config.h"
 
-// TODO: declare the public interface for torque_current
+class CurrentTorqueSensor : public ITorqueSensor {
+public:
+  void begin();
+  void resetWindow();                     // discard samples before averaging
+  void update() override;                 // call every loop, after RevSync::update()
+  TorqueEstimate revAveraged() override;  // valid=false until the window is complete
+};
