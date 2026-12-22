@@ -1,6 +1,5 @@
 % !TEX root = ../report.tex
 \section{Cost Analysis and Budget}\label{sec:cost}
-\owner{All subteams (one row per item)}
 \Cref{tab:bom} lists the itemised bill of materials in Egyptian pounds.
 
 \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}
@@ -14,10 +13,24 @@
 \noalign{\hrule height \bomthick}
 \rowcolor{vTableHead}
 \hdr{Subteam} & \hdr{Item} & \hdr{Qty} & \hdr{Unit price (EGP)} & \hdr{Total (EGP)} \rrf
-                         & Example item A & 2 & 150 & 300 \rrs
-\bomgroup{2}{Mechanical} & Example item B & 1 & 100 & 100 \rrf
-\bomgroup{1}{Hardware}   & Example item C & 1 & 350 & 350 \rrf
-\rowcolor{vTableSide!\vtotalpct}\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{750} \rrf
+                         &  coupler& 1& 45  &45  \rrs
+\bomgroup{2}{Mechanical} & wood structure& 1 &500  &500  \rrf
+& 3d printing& 1 &380  &380  \rrf
+& beaker& 1 & 60  &60  \rrf
+&paint spray &1  & 30 & 30 \rrf
+\bomgroup{1}{Hardware}   & LCD 16x4 & 1 & 260 & 260 \rrf
+& Arduino nano & 1 & 215 & 215 \rrf
+& HX711  & 2 & 40 & 80 \rrf
+& DS18B20 & 1 & 65 & 65 \rrf
+& LM393  & 1 & 40 & 40 \rrf
+& JGA25-370 Dc(option 1.2)& 1 & 250 & 250 \rrf
+& encoder wheel  & 1 & 5 & 5 \rrf
+& Buck& 1 & 145 & 145 \rrf
+& serial I2C LCD daughter Module  & 1 & 35 &35  \rrf
+& breadboard, jumpers, capacitors, cables  &  &  &65  \rrf
+
+
+
+\rowcolor{vTableSide!\vtotalpct}\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{2175} \rrf
 \end{tabular}
 \end{table}
-Fabrication techniques used: \tbd.
