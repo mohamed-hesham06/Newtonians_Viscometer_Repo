@@ -1,22 +1,26 @@
 % !TEX root = ../report.tex
 \section{Introduction}\label{sec:intro}
-\owner{R\&D}
 \subsection{Purpose}
-The purpose of this project is to design, build, and test a low-cost, portable rotational
-viscometer that measures the dynamic and kinematic viscosity of Newtonian liquids, from water to
-honey, whether transparent or opaque, and to evaluate its accuracy and validity limits through
-experiments and uncertainty analysis.
+The purpose of this project is to design, build, and test a low-cost, portable, modular and easily repairable rotational
+viscometer that measures the dynamic and kinematic viscosity of Newtonian liquids, whether transparent
+or opaque, such as glycerin and motor oils, and to evaluate its accuracy and validity limits through
+experiments and uncertainty analysis. A single spindle is used for all fluids, and only the speed changes: \SI{13}{rpm} for low-viscosity
+liquids (water and \SI{60}{\percent} glycerin) and \SI{60}{rpm} for \SI{100}{\percent} glycerin and
+opaque oil. Torque is determined from both load-cell and motor-current readings. At \SI{13}{rpm},
+water is slightly above the theoretical Taylor limit, so its result is indicative only
+(\cref{sec:validity}).
 
 \subsection{Objectives}\label{sec:objectives}
 \begin{itemize}
   \item Design a rotational viscometer based on Couette flow and the Margules equation.
-  \item Measure torque, rotational speed, temperature, and density, and display dynamic viscosity
-        (\si{\cP}) and kinematic viscosity (\si{\cSt}) as explicit numerical values.
-  \item Cover a wide viscosity range using interchangeable spindles and variable speed.
+  \item Determine torque from load-cell and motor-current readings, measure speed, temperature and
+        density, and display $T$, speed (rpm), dynamic viscosity (\si{\cP}) and kinematic viscosity
+        (\si{\cSt}) as explicit numerical values.
+  \item Cover a wide viscosity range with one spindle and a speed selected for the fluid.
   \item Identify the limits of valid operation (laminar flow, Taylor--Couette instability) and
         check them during measurement.
-  \item Calibrate the device and test it with water, glycerin, and an opaque oil, comparing the
-        results with known values.
+  \item Calibrate the device and test it with water, glycerin (\SI{60}{\percent} and
+        \SI{100}{\percent}) and an opaque oil, comparing the results with known values.
   \item Quantify the accuracy, precision, and repeatability through uncertainty analysis.
   \item Keep the design portable, safe, and cost-effective.
 \end{itemize}

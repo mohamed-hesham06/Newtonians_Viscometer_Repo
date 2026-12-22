@@ -1,48 +1,54 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: report.aux
+Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
-I found no \citation commands---while reading file report.aux
+Reallocating 'name_of_file' (item size: 1) to 5 items.
 Database file #1: refs.bib
-You've used 0 entries,
+Warning--I didn't find a database entry for "margules1881"
+Warning--I didn't find a database entry for "macosko1994"
+Warning--I didn't find a database entry for "huber2009"
+Warning--I didn't find a database entry for "cheng2008"
+Warning--I didn't find a database entry for "esser1996"
+You've used 1 entry,
             1876 wiz_defined-function locations,
-            477 strings with 3466 characters,
-and the built_in function-call counts, 20 in all, are:
-= -- 0
-> -- 0
+            489 strings with 3672 characters,
+and the built_in function-call counts, 331 in all, are:
+= -- 36
+> -- 4
 < -- 0
-+ -- 0
-- -- 0
-* -- 2
-:= -- 9
-add.period$ -- 0
-call.type$ -- 0
-change.case$ -- 0
++ -- 2
+- -- 1
+* -- 21
+:= -- 50
+add.period$ -- 1
+call.type$ -- 1
+change.case$ -- 1
 chr.to.int$ -- 0
-cite$ -- 0
-duplicate$ -- 0
-empty$ -- 1
-format.name$ -- 0
-if$ -- 1
+cite$ -- 1
+duplicate$ -- 17
+empty$ -- 31
+format.name$ -- 1
+if$ -- 79
 int.to.chr$ -- 0
-int.to.str$ -- 0
-missing$ -- 0
-newline$ -- 3
-num.names$ -- 0
-pop$ -- 0
+int.to.str$ -- 1
+missing$ -- 1
+newline$ -- 6
+num.names$ -- 1
+pop$ -- 2
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 1
+skip$ -- 14
 stack$ -- 0
-substring$ -- 0
-swap$ -- 0
+substring$ -- 32
+swap$ -- 9
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 0
-width$ -- 0
-write$ -- 2
-(There was 1 error message)
+while$ -- 4
+width$ -- 2
+write$ -- 12
+(There were 5 warnings)

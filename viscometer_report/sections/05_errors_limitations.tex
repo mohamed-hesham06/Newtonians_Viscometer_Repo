@@ -4,9 +4,8 @@
 \section{Validity Limits, Errors, and Uncertainty}\label{sec:limits}
 
 \subsection{Validity Regime}\label{sec:validity}
-The Reynolds number $\mathrm{Re}$ indicates whether the gap flow is laminar, and the Taylor number
-$\mathrm{Ta}$ predicts the onset of Taylor vortices, where centrifugal forces overcome viscous damping.
-With gap $d=R_2-R_1$,
+The Reynolds number $\mathrm{Re}$ and Taylor number $\mathrm{Ta}$ indicate whether the gap flow stays
+laminar or develops Taylor vortices \cite{taylor1923}. With gap $d=R_2-R_1$,
 \begin{equation}\label{eq:Ta}
     \mathrm{Re}=\frac{\omega R_1 d}{\kin},
     \qquad
@@ -14,60 +13,55 @@ With gap $d=R_2-R_1$,
     \qquad
     \omega_{\max}=\frac{\mathrm{Ta}_c\,\kin}{\sqrt{R_1 d^{3}}}
 \end{equation}
-The critical value $\mathrm{Ta}_c$ depends only on the radius ratio $R_1/R_2$, not on the fluid. The
-narrow-gap value of 41.3 is its lower limit, and wider gaps are more stable. The values in
-\cref{tab:validity-limits} come from the linear-stability solution for a rotating inner cylinder and a
-stationary outer cylinder.
+For a rotating inner cylinder and stationary cup, the critical Reynolds number is approximated by
+\cite[Eq.~(7)]{esser1996}
+\begin{equation}\label{eq:Rec}
+    \mathrm{Re}_c=\frac{1}{\alpha^2}\,\frac{(1+\eta)^2}{2\eta\sqrt{(1-\eta)(3+\eta)}},
+    \qquad \alpha=0.1556,
+    \qquad \eta=\frac{R_1}{R_2}
+\end{equation}
+For $R_1=\SI{31.5}{\milli\meter}$ and $R_2=\SI{35}{\milli\meter}$, $\eta=0.9$, giving
+$\mathrm{Re}_c\approx 133$ and $\mathrm{Ta}_c\approx 44.2$.
 
-\begin{vtab}{Validity limits per spindle and reference fluid}{validity-limits}{6}
-\vhead Spindle / fluid & $\kin$ (\si{\meter\squared\per\second}) & $\mathrm{Ta}_c$ & $\mathrm{Re}$ & $\mathrm{Ta}$ & $N_{\max}$ (rpm) \rr
-A / water & \num{1.00e-6} & 42.2 & 75--151 & 15.4--30.7 & 82 \rr
-B / glycerin & \num{7.94e-4} & 58.6 & 0.20--1.19 & 0.16--0.97 & $\approx$3600 \rr
-C / honey & \num{7.04e-3} & 120.4 & 0.004--0.019 & 0.006--0.030 & $\approx$40\,000 \rr
+\begin{vtab}{Flow regime at the operating speeds, \SI{20}{\degreeCelsius}}{validity-limits}{6}
+\vhead Fluid & $N$ (rpm) & $\kin$ (\si{\meter\squared\per\second}) & $\mathrm{Re}$ & $\mathrm{Ta}$ & $\mathrm{Ta}/\mathrm{Ta}_c$ \rr
+Water \cite{huber2009} & 13 & \num{1.00e-6} & 150 & 50 & 1.13 \rr
+Glycerin (60\%) \cite{cheng2008} & 13 & \num{9.4e-6} & 16 & 5.3 & 0.12 \rr
+Motor oil (assumed) & 60 & \num{3.4e-4} & 2.0 & 0.68 & 0.015 \rr
+Glycerin (100\%) \cite{cheng2008} & 60 & \num{1.12e-3} & 0.62 & 0.21 & 0.005 \rr
 \end{vtab}
 
-\noindent Only spindle~A operates near its stability limit: $\mathrm{Ta}/\mathrm{Ta}_c=0.73$ at
-\SI{60}{rpm} and $0.93$ at the \SI{77}{rpm} motor ceiling, so its safe ceiling is set at
-$\mathrm{Ta}\le0.75\,\mathrm{Ta}_c=31.6$, which is \SI{60}{rpm}. For spindles~B and~C,
-$\mathrm{Ta}/\mathrm{Ta}_c$ is about $0.017$ and below $0.001$, so Taylor instability is not limiting
-and the safe ceiling is the operating window itself (\SI{60}{rpm} and \SI{10}{rpm}).
-
-\subsubsection{Viscous heating.}
-The Brinkman number compares viscous dissipation with heat conduction:
-\begin{equation}\label{eq:Br}
-    \mathrm{Br}=\frac{\dyn\,(\omega R_1)^{2}}{k\,\Delta T_{\mathrm{ref}}}<1
-\end{equation}
-With assumed thermal conductivities $k=0.60$, $0.29$, and \SI{0.25}{\watt\per\meter\per\kelvin} and an
-allowed drift $\Delta T_{\mathrm{ref}}$ of \SI{0.5}{\degreeCelsius} (water) and \SI{0.2}{\degreeCelsius}
-(glycerin, honey), $\mathrm{Br}=8\times10^{-5}$ (A, \SI{60}{rpm}), $0.15$ (B, \SI{60}{rpm}), and
-$0.011$ (C, \SI{10}{rpm}). All meet the requirement.
+\noindent Water at \SI{13}{rpm} exceeds the estimated critical speed of \SI{11.5}{rpm} at
+\SI{20}{\degreeCelsius} (\SI{10.3}{rpm} at \SI{25}{\degreeCelsius}), so weak Taylor vortices may form
+and raise the apparent viscosity. Its ideal torque is also only about
+\SI{6}{\micro\newton\meter}, which friction and noise may hide. The water result is therefore
+indicative and not a validated measurement. The other fluids are within the laminar regime.
 
 \subsubsection{Temperature dependence.}
-Viscosity falls exponentially with $1/T$ (Andrade equation), which allows readings to be normalized
-to a reference temperature:
+For liquids, viscosity decreases as temperature rises, approximately following the Andrade equation
+($T$ in kelvin), which allows readings to be normalized to a reference temperature:
 \begin{equation}\label{eq:andrade}
     \dyn=A\,e^{B/T},
     \qquad
     \dyn_{\mathrm{ref}}=\dyn_{\mathrm{meas}}\exp\!\left[B\left(\frac{1}{T_{\mathrm{ref}}}-\frac{1}{T_{\mathrm{meas}}}\right)\right]
 \end{equation}
-The sensitivity $B/T^{2}$ near \SI{25}{\degreeCelsius} is about 2.1--2.4\,\%/\si{\degreeCelsius} for
-water, 3.4--5.1 for mineral oils, 8.0--8.5 for glycerin, and 9.5--10.7 for honey. The temperature must
-therefore be recorded with every reading.
+The sensitivity near \SI{25}{\degreeCelsius} is about 2.1--2.4\,\%/\si{\degreeCelsius} for water,
+3.4--5.1 for mineral oils and 8.0--8.5 for pure glycerin. The temperature must therefore be recorded
+with every reading.
 
 \subsection{Runtime Validity Check}\label{sec:runtime-check}
 \begin{itemize}
-  \item \textbf{Speed envelope:} once the spindle and density are entered, the firmware enforces its speed
-        window (A: \SIrange{30}{60}{rpm}, B: \SIrange{10}{60}{rpm}, C: \SIrange{2}{10}{rpm}) and keeps
-        the command below the \SI{77}{rpm} hardware ceiling.
-  \item \textbf{Real-time $\mathrm{Re}$ and $\mathrm{Ta}$:} computed from the encoder speed, the stored
-        spindle dimensions, and the current viscosity estimate. For $\mathrm{Ta}>0.75\,\mathrm{Ta}_c$
-        (31.6 for A, 43.9 for B, 90.3 for C), a ``VORTEX RISK'' warning asks the user to reduce speed.
+  \item \textbf{Speed selection:} the firmware applies \SI{13}{rpm} for low-viscosity liquids and
+        \SI{60}{rpm} for high-viscosity liquids, below the \SI{77}{rpm} hardware ceiling.
+  \item \textbf{Real-time $\mathrm{Re}$ and $\mathrm{Ta}$:} computed from the speed, spindle dimensions
+        and viscosity estimate. For $\mathrm{Ta}>0.75\,\mathrm{Ta}_c=33.2$, a ``VORTEX RISK'' warning
+        is shown. This is expected for water at \SI{13}{rpm}.
   \item \textbf{Linearity and stall check:} in laminar Couette flow $\Gamma\propto\omega$, so during
         speed sweeps $\Gamma/\omega$ must stay constant, and an abrupt rise indicates vortex onset.
         Encoder stall or load-cell saturation raises an ``OUT OF RANGE'' fault.
   \item \textbf{Thermal drift gating:} a reading is accepted only if the temperature drift in the
         measurement window is below $\pm$\SI{0.5}{\degreeCelsius} ($\pm$\SI{0.2}{\degreeCelsius} for
-        glycerin and honey).
+        \SI{100}{\percent} glycerin).
 \end{itemize}
 
 \subsection{Sources of Error}\label{sec:errors}
@@ -76,7 +70,8 @@ avoided, minimized, or absorbed in calibration.
 
 \begin{vtab}{Error sources, estimated magnitudes, and mitigation}{error-sources}{3}
 \vhead Source (magnitude) & Mechanism & Mitigation \rr
-End effects (1--5\,\% A, 5--20\,\% B, C) & Extra torque from the flat bottom and immersion boundary & Fixed fill mark, large $L/d$, absorbed in $C_{\mathrm{ref}}$ \rr
+End effects (est. 1--5\,\%) & Extra torque from the flat bottom and immersion boundary & Fixed fill mark, large $L/d$, absorbed in $C_{\mathrm{ref}}$ \rr
+Current reading (to be measured) & Motor heating, friction and supply changes & Warm-up, tare before each run \rr
 Eccentricity (0.5--4\,\%) & Radial offset $\varepsilon$ changes the gap, drag rises with $(\varepsilon/d)^2$ & Rigid coupling, dual bearings, feeler-gauge check \rr
 Meniscus (0.2--2\,\%) & Wetting changes the effective $L$ & Pinning groove, clean spindle, slow immersion \rr
 Friction (1--10\,\% of low torque) & Bearing and coupler drag & Air-tare sweep, subtract $\Gamma_{\mathrm{tare}}(N)$ \rr
@@ -86,31 +81,31 @@ Temperature (2--10\,\%/\si{\degreeCelsius}) & $\dyn(T)$ varies exponentially & P
 
 \subsection{Uncertainty Analysis}\label{sec:uncertainty}
 For independent inputs $x_i$ with standard uncertainties $u(x_i)$, first-order propagation gives
-$u_c(y)=\sqrt{\sum_i(\partial f/\partial x_i)^{2}u^{2}(x_i)}$. With $u_r(x)=u(x)/x$ and the calibrated
-viscosity $\dyn=C_{\mathrm{ref}}\,G\,\Gamma/\omega$, this becomes
+$u_c(y)=\sqrt{\sum_i(\partial f/\partial x_i)^{2}u^{2}(x_i)}$. With $u_r(x)=u(x)/x$ and
+$\dyn=C_{\mathrm{ref}}\,G\,\Gamma/\omega$, and since $C_{\mathrm{ref}}$ absorbs the error in $G$,
 \begin{equation}\label{eq:u-mu}
-    u_r(\dyn)=\sqrt{u_r^{2}(G)+u_r^{2}(\Gamma)+u_r^{2}(\omega)+u_r^{2}(C_{\mathrm{ref}})
+    u_r(\dyn)=\sqrt{u_r^{2}(\Gamma)+u_r^{2}(\omega)+u_r^{2}(C_{\mathrm{ref}})
     +\left(\frac{B\,u(T)}{T^{2}}\right)^{2}}
 \end{equation}
-where the last term follows from \cref{eq:andrade}. The geometric constant $G$ (\cref{eq:G}) depends
-nonlinearly on the radii, so
+where $u_r(\Gamma)$ is found by testing the combined load-cell and current readings against known
+torques. Without reference calibration, $C_{\mathrm{ref}}=1$ and $u_r(G)$ replaces
+$u_r(C_{\mathrm{ref}})$, where
 \begin{equation}\label{eq:u-G}
     u_r(G)=\sqrt{u_r^{2}(L)+c_1^{2}u_r^{2}(R_1)+c_2^{2}u_r^{2}(R_2)},
     \qquad
-    c_1=\frac{2R_1^{-2}}{R_1^{-2}-R_2^{-2}},
+    c_1=\frac{2R_1^{-2}}{R_1^{-2}-R_2^{-2}}\approx 10.5,
     \quad
-    c_2=\frac{2R_2^{-2}}{R_1^{-2}-R_2^{-2}}
+    c_2=\frac{2R_2^{-2}}{R_1^{-2}-R_2^{-2}}\approx 8.5
 \end{equation}
-The coefficients are $c_1=25.5$ and $c_2=23.5$ for spindle~A, $3.1$ and $1.1$ for B, and $2.2$ and
-$0.2$ for C. For spindle~A, a \SI{0.01}{\milli\meter} tolerance on $R_1$ alone adds about 1\,\% to
-$u_r(G)$, so reference-fluid calibration is essential for the narrow-gap spindle. The kinematic
-viscosity adds the density uncertainty, with $\rho=m/V$:
+A \SI{0.01}{\milli\meter} error in $R_1$ alone adds about 0.33\,\% to $u_r(G)$, so reference-fluid
+calibration is important for this narrow gap. The kinematic viscosity adds the density uncertainty,
+with $\rho=m/V$:
 \begin{equation}\label{eq:u-nu}
     u_r(\kin)=\sqrt{u_r^{2}(\dyn)+u_r^{2}(m)+u_r^{2}(V)}
 \end{equation}
 Results are reported at about 95\,\% confidence ($k=2$): $U=2u_c$.
 
-Each fluid (water, glycerin, opaque oil) is tested in $n$ repeated trials, giving readings $y_i$ with
+Each fluid (water, \SI{60}{\percent} glycerin, \SI{100}{\percent} glycerin and opaque oil) is tested in $n$ repeated trials, giving readings $y_i$ with
 mean $\bar{y}$. \emph{Precision} is the sample standard deviation
 $s_y=\sqrt{\sum(y_i-\bar{y})^{2}/(n-1)}$. \emph{Repeatability} is the relative standard deviation
 $\mathrm{RSD}=100\,s_y/\bar{y}$ for consecutive runs under identical conditions, re-zeroing and

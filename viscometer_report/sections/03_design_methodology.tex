@@ -1,9 +1,7 @@
-
 % !TEX root = ../report.tex
 \section{Design and Methodology}\label{sec:design}
 
 \subsection{Measurement Principle and Governing Equations}\label{sec:principle}
-\owner{R\&D}
 
 \subsubsection{Viscosity and Couette Flow}
 For a Newtonian fluid, shear stress $\tau$ is proportional to the shear rate $\dot{\gamma}$, with
@@ -16,12 +14,12 @@ dynamic viscosity $\dyn$ as the proportionality constant:
 Dynamic viscosity measures resistance to shear and is expressed in \si{\pascal\second}. Kinematic
 viscosity accounts for fluid density, $\kin=\dyn/\rho$, and is expressed in \si{\meter\squared\per\second}.
 The common engineering units are the centipoise and centistoke, where
-\SI{1}{\pascal\second} $=$ \SI{1000}{\cP} and \SI{1}{\meter\squared\per\second} $=$ \SI{e6}{\cSt}.
+\SI{1}{\pascal\second} $=$ \SI{1000}{\cP} and \SI{1}{\meter\squared\per\second} $=$ \SI{e6}{\cSt}.\\
 
 The viscometer operates using Couette flow, in which an inner spindle of radius $R_1$ rotates at
 angular velocity $\omega$ inside a stationary outer cup of radius $R_2$. Assuming steady, laminar
-flow of a Newtonian fluid, with no slip at the walls and negligible end effects (treated in
-\cref{sec:errors}), solving the tangential momentum equation with $v_\theta(R_1)=\omega R_1$ and
+flow of a Newtonian fluid, with no slip at the walls.\\
+ Solving the tangential momentum equation with $v_\theta(R_1)=\omega R_1$ and
 $v_\theta(R_2)=0$ gives the velocity distribution
 \begin{equation}\label{eq:velocity}
     v_\theta(r)=
@@ -40,84 +38,85 @@ where $\Gamma$ is the torque transmitted through the fluid and $L$ is the immers
 Both fall as $1/r^2$, so they are highest at the spindle surface.
 
 \subsubsection{Margules Equation and Measurement Equations}
-At the spindle surface ($r=R_1$), the wall shear stress and shear rate are
-$\tau_1=\Gamma/(2\pi LR_1^2)$ and $\dot{\gamma}_1=2\omega R_2^2/(R_2^2-R_1^2)$. Their ratio gives
-the Margules equation, which is the working equation of the viscometer:
+Setting $\tau(r)=\dyn\dot{\gamma}(r)$ from \cref{eq:flow_parameters}, the factor $r^2$ cancels and gives
+the Margules equation \cite{margules1881}, \cite[Ch.~5]{macosko1994}, the working equation of the viscometer:
 \begin{equation}\label{eq:working}
-    \dyn=
-    \frac{\Gamma}{4\pi L\omega}
-    \left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right)
-\end{equation}
-For convenience, the spindle geometry is grouped into a constant $G$:
-\begin{equation}\label{eq:G}
-    G=\frac{1}{4\pi L}
-    \left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right),
+    \dyn=\frac{\Gamma}{4\pi L\omega}\left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right)
+    =G\frac{\Gamma}{\omega},
     \qquad
-    \dyn=G\frac{\Gamma}{\omega}
+    G=\frac{1}{4\pi L}\left(\frac{1}{R_1^2}-\frac{1}{R_2^2}\right)
 \end{equation}
-The remaining measurement quantities are obtained as follows:
+Rather than relying solely on direct reaction-torque sensing, the viscometer combines torque and
+motor-current measurements through sensor fusion to estimate $\Gamma$. The measurement quantities are
 \begin{equation}\label{eq:measurements}
-    \Gamma=F\ell,
-    \qquad
-    \omega=\frac{2\pi N}{60},
-    \qquad
-    \rho=\frac{m}{V},
-    \qquad
-    \kin=\frac{\dyn}{\rho}
+    \Gamma_{\mathrm{lc}}=F\ell,\qquad
+    \Gamma_{\mathrm{i}}=K_{\mathrm{t}}(I - I_0),\qquad
+    \Gamma_{\mathrm{fused}}=w\,\Gamma_{\mathrm{lc}} + (1-w)\,\Gamma_{\mathrm{i}},
 \end{equation}
-Here, $F$ is the reaction force measured by the load cell, $\ell$ is its lever-arm length, $N$ is
-the actual spindle speed in rpm measured by the encoder, and $m/V$ gives the fluid density using the
-second load cell and the known sample volume. The speed used in the viscosity calculation is the
-measured speed rather than the motor's commanded setpoint.
+\begin{equation}\label{eq:kinematics}
+    \omega=\frac{2\pi N}{60},\qquad \rho=\frac{m}{V},\qquad \kin=\frac{\dyn}{\rho}
+\end{equation}
+Here $F$ is the force on the torque load cell, $\ell$ its lever arm, $I$ the measured motor
+current, $I_0$ the no-load/tare current at speed $\omega$, $K_{\mathrm{t}}$ the effective torque
+constant, $w\in[0,1]$ the fusion weight (adapted to sensor noise and operating range), $N$ the
+speed measured by the encoder, and $m/V$ the density from the second load cell and the known
+sample volume.
 
-\subsubsection{Spindle Geometry and Operating Ranges}
-Water and honey have nominal dynamic viscosities of approximately \SI{1}{\milli\pascal\second} and
-\SI{10}{\pascal\second}, respectively, a difference of four orders of magnitude. Interchangeable
-spindle geometries are therefore used to keep the torque within a suitable measurement range.
+The torque is determined using both the load-cell reading and the motor-current reading. When the
+load-cell signal is too small to measure reliably, the current reading is used.
 
-A smaller geometric constant $G$ produces a larger torque for a given viscosity and speed.
-Spindle~A therefore uses a large radius, long immersed length, and narrow gap to improve torque
-sensitivity for water. Spindle~B provides an intermediate geometry for medium-viscosity fluids,
-while Spindle~C uses a smaller radius and wider gap to limit torque when measuring highly viscous
-fluids. The selected geometries and initial operating ranges are shown in \cref{tab:ranges}.
+\subsubsection{Spindle Geometry and Operating Point}
+A single spindle is used for all fluids (\cref{tab:geometry}). Water and \SI{60}{\percent} glycerin are
+run at \SI{13}{rpm}, and \SI{100}{\percent} glycerin and opaque oil at \SI{60}{rpm}. The shear rate is
+about 23\,\% higher at the spindle than at the cup.
 
-\begin{vtab}{Spindle geometries and expected operating ranges}{ranges}{5}
-\vhead Spindle & $R_1/R_2/L$ (mm) & $G$ (\si{\meter^{-3}}) & Speed (rpm) & Torque (\si{\milli\newton\meter}) \rr
-A (water) & 24 / 25 / 80 & 135 & 30--60 & 0.023--0.046 \rr
-B (glycerin, oil) & 15 / 25 / 60 & 3773 & 10--60 & 0.28--1.67 \rr
-C (honey) & 7 / 25 / 60 & 24945 & 2--10 & 0.084--0.42 \rr
+\begin{vtab}{Spindle geometry and derived constants}{geometry}{3}
+\vhead Quantity & Symbol & Value \rr
+Spindle radius & $R_1$ & \SI{31.5}{\milli\meter} \rr
+Cup radius & $R_2$ & \SI{35.0}{\milli\meter} \rr
+Spindle length & $L$ & \SI{80}{\milli\meter} \rr
+Gap & $d$ & \SI{3.5}{\milli\meter} \rr
+Geometric constant (\cref{eq:working}) & $G$ & \SI{190.5}{\meter^{-3}} \rr
 \end{vtab}
 
-\noindent Torque estimates use nominal dynamic viscosities of \SI{1}{\milli\pascal\second} for water,
-\SI{1}{\pascal\second} for the medium-viscosity range, and \SI{10}{\pascal\second} for honey. Actual
-values depend on the fluid and its temperature. The DC motor has a maximum rated speed of
-\SI{77}{rpm}, and all selected operating ranges remain below this limit, which leaves headroom for
-speed control through the motor driver. Encoder feedback is used to regulate and measure the actual
-rotational speed. The flow-regime limits for each spindle are checked in \cref{sec:validity}.
+\noindent\Cref{tab:ranges} lists approximate torques and load-cell forces, with a lever arm of
+$\ell=\SI{57}{\milli\meter}$ (to be confirmed from the CAD model). The forces for low-viscosity
+liquids are very small for the \SI{1}{\kilogram} load cell, so they rely on the current reading.
+
+\begin{vtab}{Expected torque and load-cell force at \SI{25}{\celsius}}{ranges}{5}
+\vhead Fluid & $\dyn$ (\si{\pascal\second}) & $N$ (rpm) & $\Gamma$ (\si{\milli\newton\meter}) & $F$ (gf) \rr
+Water \cite{huber2009} & \num{8.9e-4} & 13 & 0.0064 & 0.011 \rr
+Glycerin (60\%) \cite{cheng2008} & 0.0089 & 13 & 0.064 & 0.11 \rr
+Opaque oil (assumed) & 0.30 & 60 & 9.9 & 18 \rr
+Glycerin (100\%) \cite{cheng2008} & 0.91 & 60 & 30 & 54 \rr
+\end{vtab}
 
 \subsubsection{Calibration Approach}
-The instrument is calibrated using known torques and a reference fluid:
+The instrument is calibrated using known torques, current-to-torque characterization, sensor fusion
+tuning, and a reference fluid:
 \begin{enumerate}
     \item \textbf{Load-cell calibration:} Known masses are suspended from a thread wrapped around a
-    pulley of radius $r$ attached to the calibration shaft, giving an applied torque
-    $\Gamma_{\mathrm{cal}}=mgr$. Five to eight points are recorded, and a linear relationship between
+    pulley of radius $r_{\mathrm{p}}$ attached to the calibration shaft, giving an applied torque
+    $\Gamma_{\mathrm{cal}}=mgr_{\mathrm{p}}$. Five to eight points are recorded, and a linear relationship between
     torque and sensor reading $s$ is fitted:
     \[
         \Gamma=ks+\Gamma_0
     \]
     The calibration coefficients are stored in the firmware. When the complete assembly is calibrated
     directly in torque, the lever arm is already accounted for and must not be applied again.
+    The same points are used to calibrate the current reading.
 
-    \item \textbf{Zero and tare:} The spindle is rotated in air at each operating speed to measure
-    bearing and seal friction. These readings are subtracted from fluid-loaded readings to obtain the
-    net fluid torque.
+    \item \textbf{Current-sensor and fusion calibration:} Motor current is logged alongside the
+    calibrated torque across speeds and loads (including an air/tare baseline $I_0(\omega)$) to fit
+    $K_{\mathrm{t}}$ and verify the fusion weights $w$ (e.g., complementary or Kalman/variance-weighted
+    filtering) so neither channel's bias or noise dominates.
 
     \item \textbf{Reference-fluid calibration:} A fluid of known viscosity is measured at a controlled
     temperature, and a correction factor
     \[
         C_{\mathrm{ref}}=\frac{\dyn_{\mathrm{ref}}}{\dyn_{\mathrm{meas}}}
     \]
-    is applied to subsequent measurements after verification over the intended operating range. A
+    is applied to subsequent measurements after verification over the intended viscosity range. A
     second reference fluid is used to check the calibration at a different viscosity.
 
     \item \textbf{Temperature measurement:} Fluid temperature is recorded during every test so that the
@@ -125,19 +124,131 @@ The instrument is calibrated using known torques and a reference fluid:
 \end{enumerate}
 
 \subsection{Mechanical Design}\label{sec:mech}
-\owner{Mechanical}
-%\figwrap[r]{0.42\linewidth}{mech_assembly.png}{Mechanical assembly.}{assembly}
-\todo{Describe the structure, dimensions, materials, and how transparent and opaque fluids are handled.
-Replace this paragraph.}
+\subsubsection{Operating Concept}
+The spindle is connected to the motor shaft through a rigid coupler, so it rotates at the motor speed
+inside the beaker. The motor is clamped in the horizontal stand through a bearing, which leaves its
+housing free to rotate together with the spindle (\cref{fig:mech_parts}a). A 3D-printed cap with a
+lever arm is fixed to the motor housing. As the spindle turns, the viscous drag of the fluid produces
+an equal and opposite reaction torque on the housing, so the housing rotates slightly and the lever arm
+presses against the load cell (\cref{fig:mech_parts}b). The load-cell force and the lever length give
+the torque (\cref{eq:measurements}).
+
+\figtwo{motor_fixation.JPG}{Motor fixation}{torque_measurement.JPG}{Torque measurement}{Motor fixation in the horizontal stand and torque measurement with the lever arm and load cell.}{mech_parts}
+
+An encoder wheel on the spindle measures the rotational speed (\cref{fig:mech_parts2}a), and a
+temperature probe fixed above the spindle dips into the beaker to record the fluid temperature. A
+second load cell under the beaker measures the mass of the sample (\cref{fig:mech_parts2}b). All readings
+are shown on the LCD, which is mounted on the vertical stand at eye level.
+
+\figtwo{encoder.JPG}{RPM measurement}{mass_measurement.JPG}{Mass measurement}{Encoder wheel with its RPM sensor and the load cell under the beaker.}{mech_parts2}
+
+\subsubsection{Changes from the Proposal}
+Two changes were made to the structure after the proposal (\cref{fig:structure}).
+\begin{itemize}
+    \item \textbf{Stand material:} The vertical and horizontal stands are now built from stacked layers of
+    \SI{3}{\milli\meter} MDF instead of machined metal. This saved almost \SI{700}{EGP} on the total
+    structure cost.
+    \item \textbf{Beaker fixation:} Layers of foam hold the beaker in place and stop it from tipping when
+    the spindle turns.
+\end{itemize}
+The wooden parts were finished with blue Duco spray paint.
+
+\figtwo{viscometer assembly.PNG}{Proposed design (metal)}{new_assembly.JPG}{Final design (MDF)}{Structure of the viscometer: proposal and final build.}{structure}
+
+\subsubsection{Strengths of the Mechanical Design}
+\begin{itemize}
+    \item \textbf{Compact and portable:} The horizontal and vertical stands can be detached from the
+    structure and reassembled easily anywhere.
+    \item \textbf{Low cost:} MDF construction reduced the structure cost considerably.
+    \item \textbf{Easy maintenance:} Every component can be reached easily for repair or replacement,
+    which supports the modular and repairable goal in \cref{sec:intro}.
+\end{itemize}
 
 \subsection{Hardware and Electronics}\label{sec:hw}
-\owner{Hardware}
-\todo{Sensors, temperature probe, motor and driver, power supply, display, wiring diagram.}
-\fig[0.6\linewidth]{wiring.png}{Wiring diagram.}{wiring}
+\subsubsection{System Overview}
+The rotational viscometer determines fluid viscosity by combining controlled rotary mo
+tion with force, mass, rotational speed, and temperature measurements in a spindle
+and-beaker mechanical assembly. Rather than placing a rotary torque transducer di
+rectly on the spinning shaft, the apparatus employs a reaction-torque lever architecture.\\
+AJGA25-370DCgearmotor drives thesubmerged spindle inside the liquidsample held
+within a beaker. While the motor shaft turns the spindle, the motor housing is supported
+in a low-friction bearing so that it remains free to rotate. As the spindle rotates through
+the fluid, viscous shear drag opposes its motion. By Newton’s third law, an equal
+and-opposite reaction torque acts on the motor housing, causing an attached lever to
+swing outward and press against a top load cell, generating a measurable reaction
+force proportional to viscous drag torque.\\
+Because sample volumes poured into the beaker can vary between experimental runs,
+and submerged spindle depth directly affects viscous drag, a second bottom load cell
+sits beneath the beaker to tare the empty container, measure poured fluid mass, and
+support submerged depth and fill-level tracking. An encoder wheel paired with an
+LM393 photoelectric speed sensor tracks rotational speed, a DS18B20 digital probe
+monitors fluid temperature, a rotary encoder handles menu navigation and selection,
+and a 16x4 LCD with a Serial I2C LCD daughter module displays prompts and live test
+outputs. An Arduino Nano coordinates control, sensor acquisition, computation, and
+display updates
+\fig[0.6\linewidth]{nano_schematic.png}{Wiring diagram.}{wiring}
+
+\subsubsection{Power Distribution}
+12V, 5A Supply and Buck Converter: The 12V, 5A supply powers the L298N Motor
+Driver Module for motor actuation and feeds the XL4016 buck converter module to
+provide a regulated 5 V rail for the controller, sensor and display circuits.\\
+Current and Voltage Drop Considerations: A 12V, 5A supply provides 60 W nomi
+nal capacity. Smooth PWM speed ramping limits startup and stall current spikes from
+the JGA25-370 DC gear motor, while decoupling capacitors across power rails reduce
+electrical noise and voltage ripple. Because the L298N driver introduces a voltage drop
+across its internal output stage, motor terminal voltage operates slightly below the 12
+V supply rail. \Cref{tab:powerbudget} lists the estimated current and power draw of each component.
+\begin{vtab}{Estimated power budget}{powerbudget}{4}
+\vhead Component & Voltage & Current & Power \rr
+HX711 and load cell ($\times 2$) & \SI{5}{\volt} & \SI{20}{\milli\ampere} total & \SI{0.10}{\watt} \rr
+Arduino Nano & \SI{5}{\volt} & \SI{20}{\milli\ampere} & \SI{0.10}{\watt} \rr
+ACS712 current sensor & \SI{5}{\volt} & \SI{10}{\milli\ampere} & \SI{0.05}{\watt} \rr
+LM393 speed sensor & \SI{5}{\volt} & \SI{20}{\milli\ampere} & \SI{0.10}{\watt} \rr
+DS18B20 & \SI{5}{\volt} & \SI{1.5}{\milli\ampere} & \SI{0.008}{\watt} \rr
+16x4 LCD and I2C module & \SI{5}{\volt} & \SI{60}{\milli\ampere} & \SI{0.30}{\watt} \rr
+Rotary encoder & \SI{5}{\volt} & \SI{1}{\milli\ampere} & \SI{0.005}{\watt} \rr
+\rowcolor{vTableSide!\vtotalpct}\multicolumn{1}{|c|}{\textbf{Buck 5 V total}} & \textbf{\SI{5}{\volt}} & \textbf{\SI{133}{\milli\ampere}} & \textbf{\SI{0.7}{\watt}} \rr
+DC motor (assumed stall) & \SI{12}{\volt} supply & \SI{2}{\ampere} & \SI{24}{\watt} \rr
+\end{vtab}
+
+Wiring and Cabling: Breadboard connections, jumper wires, sensor cables, and ca
+pacitors tie the subsystems together while keeping high-current motor leads separated
+from sensitive load cell and speed pulse lines.
+\fig[0.6\linewidth]{power_schematic.png}{Power inputs \& buck converter connections.}{Power}
+
+\subsubsection{Actuation \& Reaction Lever Mechanisms}
+Motor and Spindle Drive: The Arduino Nano outputs PWM and direction control sig
+nals to the L298, driving the JGA25-370 DC gear motor. Because the spindle is fixed
+in this design rather than swapped across runs, its radius (R1) and lever moment arm
+are constant mechanical parameters of the apparatus.\\
+Reaction Torque and Lever Action: As the spindle turns inside the sample fluid,
+viscous shear drag resists rotation. Because the motor housing is free to rotate in its
+bearing, reaction torque turns the housing slightly so the attached lever swings and
+presses against the top load cell
+
+\subsubsection{Sensing Channels}
+Top Load Cell + HX711 (Reaction Force): Measures the force exerted by the lever
+arm due to fluid drag reaction torque, amplified and digitized by its dedicated HX711
+module.\\
+Bottom Load Cell + HX711 (Fluid Mass and Depth): Positioned beneath the beaker,
+it tares the empty container and measures the mass of poured liquid, accounting for
+run-to-run volume differences and helping determine submerged spindle depth and fill
+level.\\
+Encoder Wheel + LM393 (Rotational Speed): The encoder wheel and LM393 
+photoelectric sensor provide pulse feedback used to compute rotational speed (RPM and
+angular velocity).\\
+DS18B20 (Fluid Temperature): Positioned to sense liquid temperature so test conditions 
+and temperature-dependent viscosity behavior are recorded alongside each measurement.
+
+\subsubsection{User Interface and Display Hardware}
+Rotary Encoder + 16x4 LCD (with I2C Daughter Module): Replaces separate push
+buttons for menu selection. The user turns the rotary encoder to choose the liquid
+(water, glycerin or honey), presses it to start the test, and views prompts and live 
+calculated outputs on the 16x4 LCD via the I2C daughter module.
 
 \subsection{Firmware and Signal Processing}\label{sec:fw}
 \owner{Firmware}
-\todo{Acquisition, calibration, conversion to $\dyn$ and $\kin$, display logic, flowchart. Full code goes
+\todo{Acquisition, calibration, current/torque sensor fusion, conversion to $\dyn$ and $\kin$, display logic, flowchart. Full code goes
 in the appendix.}
 
 \subsection{Integration and Operating Procedure}\label{sec:procedure}

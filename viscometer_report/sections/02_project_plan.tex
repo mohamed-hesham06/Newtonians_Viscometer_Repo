@@ -1,8 +1,7 @@
 % !TEX root = ../report.tex
 \section{Project Organisation and Timeline}\label{sec:plan}
-\owner{Project lead}
 \subsection{Team Structure}
-The team is divided into four subteams (\cref{tab:subteams}).
+The team is divided into three subteams (\cref{tab:subteams}).
 
 \newcommand{\names}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
 \begin{vtab}{Subteam responsibilities}{subteams}{3}
@@ -10,9 +9,9 @@ The team is divided into four subteams (\cref{tab:subteams}).
 R\&D & \names{Mohamed Zein\\Maya Elmekky} &
   \vbul{Theory and principle selection \\ Uncertainty analysis \\ Validity-regime checks} \rr
 Mechanical & \names{Mohamed Hesham\\Ibrahim Nour} &
-  \vbul{Frame and rotating/falling parts \\ Fabrication \\ Alignment} \rr
+  \vbul{Frame and rotating parts \\ Fabrication \\ Alignment} \rr
 Hardware \& Firmware & \names{Abdelrahman ELgamal\\Abdelrahman Samy} &
-  \vbul{Sensors \\ Motor/driver and power \\ Display wiring \\ Acquisition and calibration} \rr
+  \vbul{Sensor selection \\ Driving actuators \\ Wiring \\ Acquisition and calibration} \rr
 
 \end{vtab}
 
@@ -46,13 +45,13 @@ Hardware \& Firmware & \names{Abdelrahman ELgamal\\Abdelrahman Samy} &
   \gtask{Error Sources and Limitations}{4}{5}\\
   \gtask{Uncertainty analysis}{6}{7}\\
   \gteam{Mechanical}\\
-  \gtask{Conceptual Skecth}{1}{1}\\
+  \gtask{Conceptual Sketch}{1}{1}\\
   \gtask{Detailed CAD Design}{4}{6}\\
   \gtask{Assembly, alignment, testing}{6}{7}\\
   \gteam{Hardware \& Firmware}\\
-  \gtask{Algorithm and code}{1}{5}\\
+  \gtask{Algorithm and code}{1}{6}\\
   \gtask{Component Selection}{1}{4}\\
-  \gtask{Schematic Deisgn}{5}{7}\\
+  \gtask{Schematic Design}{4}{5}\\
   \gtask{Testing}{6}{7}
 \end{ganttchart}}
 \caption{Project timeline by subteam. Weeks 2--3 (grey) are midterm weeks with no work scheduled.}\label{fig:gantt}
