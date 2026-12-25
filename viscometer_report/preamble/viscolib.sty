@@ -188,7 +188,17 @@
 %  \bomrule = ONE border width for the whole BOM table (change it here, e.g. 0.4pt or 0.8pt).
 \newlength{\bomthick}
 \newcommand{\bomrule}{0.6pt}
-\newcommand{\bomgroup}[2]{\multirow{-#1}{*}{#2}}
+\newlength{\bomgh}\newlength{\bomgdy}\newlength{\bomrowh}
+\makeatletter
+\newcommand{\bomgroup}[3][0pt]{% [shift down]{rows}{name}
+  % ONE single orange rectangle spanning all #1 rows (no per-row cells => no hairline seams in any PDF viewer)
+  \setlength{\bomrowh}{\dimexpr\ht\@arstrutbox+\dp\@arstrutbox\relax}%
+  \setlength{\bomgh}{#2\bomrowh}% (\cline adds no height, so N rows = N x row height)
+  \setlength{\bomgdy}{\dimexpr(\bomgh-\bomrowh)/2-#1\relax}%
+  \raisebox{\bomgdy}[0pt][0pt]{\setlength{\fboxsep}{0pt}\hspace*{-\tabcolsep}%
+    \colorbox{vTableSide}{\parbox[c][\bomgh][c]{\dimexpr\bomcolw+2\tabcolsep\relax}{\centering\bfseries\color{white}#3}}\hspace*{-\tabcolsep}}}
+\makeatother
+\newcommand{\bomcolw}{2.6cm}
 \newcommand{\rrf}{\\\noalign{\hrule height \bomthick}}
 \newcommand{\rrs}{\\\cline{2-5}}
 % width of the Item column = text width minus the other four columns (2.6+1.3+3.5+3 cm) and the rules

@@ -523,7 +523,12 @@ INPUT .\figures\power_schematic.png
 INPUT .\figures\power_schematic.png
 INPUT .\figures\power_schematic.png
 INPUT .\figures\power_schematic.png
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtk10.tfm
 INPUT .\sections\05_errors_limitations.tex
 INPUT .\sections\05_errors_limitations.tex
 INPUT .\sections\05_errors_limitations.tex
@@ -566,6 +571,42 @@ INPUT .\sections\10_team.tex
 INPUT .\sections\10_team.tex
 INPUT .\sections\10_team.tex
 INPUT sections\10_team.tex
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\mo_zein.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\maya.jpeg
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\mo_hesh.JPG
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\ibrahim.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\gamal.jpeg
+INPUT .\figures\team\samy.jpeg
+INPUT .\figures\team\samy.jpeg
+INPUT .\figures\team\samy.jpeg
+INPUT .\figures\team\samy.jpeg
+INPUT .\figures\team\samy.jpeg
+INPUT .\figures\team\samy.jpeg
 INPUT c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.aux
 INPUT c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.out
 INPUT c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.out
@@ -577,8 +618,6 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\l
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx8.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx9.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx9.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmcsc10.pfb
-INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmcsc10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmex10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmex10.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi10.pfb
@@ -609,3 +648,7 @@ INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\l
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy8.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy9.pfb
 INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy9.pfb
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtk10.pfb
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtk10.pfb
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb
+INPUT C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb

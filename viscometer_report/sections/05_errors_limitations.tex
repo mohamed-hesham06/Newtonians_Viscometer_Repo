@@ -5,7 +5,7 @@
 
 \subsection{Validity Regime}\label{sec:validity}
 The Reynolds number $\mathrm{Re}$ and Taylor number $\mathrm{Ta}$ indicate whether the gap flow stays
-laminar or develops Taylor vortices \cite{taylor1923}. With gap $d=R_2-R_1$,
+laminar or develops Taylor vortices \cite{taylor1923,pattankar2017}. With gap $d=R_2-R_1$,
 \begin{equation}\label{eq:Ta}
     \mathrm{Re}=\frac{\omega R_1 d}{\kin},
     \qquad
@@ -36,7 +36,7 @@ and raise the apparent viscosity. Its ideal torque is also only about
 \SI{6}{\micro\newton\meter}, which friction and noise may hide. The water result is therefore
 indicative and not a validated measurement. The other fluids are within the laminar regime.
 
-\subsubsection{Temperature dependence.}
+\subsubsection{Temperature dependence}
 For liquids, viscosity decreases as temperature rises, approximately following the Andrade equation
 ($T$ in kelvin), which allows readings to be normalized to a reference temperature:
 \begin{equation}\label{eq:andrade}
@@ -70,7 +70,7 @@ avoided, minimized, or absorbed in calibration.
 \begin{vtab}{Error sources, estimated magnitudes, and mitigation}{error-sources}{3}
 \vhead Source (magnitude) & Mechanism & Mitigation \rr
 End effects (est. 1--5\,\%) & Extra torque from the flat bottom and immersion boundary & Fixed fill mark, large $L/d$, absorbed in $C_{\mathrm{ref}}$ \rr
-Current reading (to be measured) & Motor heating, friction and supply changes & Warm-up, tare before each run \rr
+Current reading & Motor heating, friction and supply changes & Warm-up, tare before each run \rr
 Eccentricity (0.5--4\,\%) & Radial offset $\varepsilon$ changes the gap, drag rises with $(\varepsilon/d)^2$ & Rigid coupling, dual bearings, feeler-gauge check \rr
 Meniscus (0.2--2\,\%) & Wetting changes the effective $L$ & Pinning groove, clean spindle, slow immersion \rr
 Friction (1--10\,\% of low torque) & Bearing and coupler drag & Air-tare sweep, subtract $\Gamma_{\mathrm{tare}}(N)$ \rr

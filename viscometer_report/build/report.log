@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  22 DEC 2026 20:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.26)  23 DEC 2026 14:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -826,6 +826,9 @@ Package cleveref Info: `listings' support loaded on input line 3131.
 \vcw=\dimen338
 \vcn=\count410
 \bomthick=\skip86
+\bomgh=\skip87
+\bomgdy=\skip88
+\bomrowh=\skip89
 (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
@@ -949,7 +952,7 @@ Package hyperref Info: Link coloring ON on input line 9.
 \openout4 = `report.out'.
 
  (sections/00_titlepage.tex
-<figures/cover.png, id=166, 597.6729pt x 845.0772pt>
+<figures/cover.png, id=190, 597.6729pt x 845.0772pt>
 File: figures/cover.png Graphic file (type png)
 <use figures/cover.png>
 Package pdftex.def Info: figures/cover.png  used on input line 29.
@@ -1006,120 +1009,129 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 {C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 13--18
+Underfull \hbox (badness 10000) in paragraph at lines 19--24
 
  []
-
-
-LaTeX Warning: Citation `margules1881' on page 2 undefined on input line 42.
-
-
-LaTeX Warning: Citation `macosko1994' on page 2 undefined on input line 42.
 
 [2{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 86.
+(Font)              <10> on input line 91.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 86.
+(Font)              <7> on input line 91.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 86.
-
-
-LaTeX Warning: Citation `huber2009' on page 3 undefined on input line 88.
-
-
-LaTeX Warning: Citation `cheng2008' on page 3 undefined on input line 89.
-
-
-LaTeX Warning: Citation `cheng2008' on page 3 undefined on input line 91.
-
-[3]
-<figures/motor_fixation.JPG, id=227, 1048.91875pt x 651.43375pt>
+(Font)              <5> on input line 91.
+ [3]
+<figures/motor_fixation.JPG, id=262, 1048.91875pt x 651.43375pt>
 File: figures/motor_fixation.JPG Graphic file (type jpg)
 <use figures/motor_fixation.JPG>
-Package pdftex.def Info: figures/motor_fixation.JPG  used on input line 136.
+Package pdftex.def Info: figures/motor_fixation.JPG  used on input line 143.
 (pdftex.def)             Requested size: 226.70963pt x 140.79108pt.
-<figures/torque_measurement.JPG, id=228, 1048.91875pt x 651.43375pt>
+<figures/torque_measurement.JPG, id=263, 1048.91875pt x 651.43375pt>
 File: figures/torque_measurement.JPG Graphic file (type jpg)
 <use figures/torque_measurement.JPG>
-Package pdftex.def Info: figures/torque_measurement.JPG  used on input line 136.
+Package pdftex.def Info: figures/torque_measurement.JPG  used on input line 143.
 (pdftex.def)             Requested size: 226.70963pt x 140.79108pt.
-<figures/encoder.JPG, id=231, 1048.91875pt x 651.43375pt>
+<figures/encoder.JPG, id=266, 1048.91875pt x 651.43375pt>
 File: figures/encoder.JPG Graphic file (type jpg)
 <use figures/encoder.JPG>
-Package pdftex.def Info: figures/encoder.JPG  used on input line 143.
+Package pdftex.def Info: figures/encoder.JPG  used on input line 150.
 (pdftex.def)             Requested size: 226.70963pt x 140.79108pt.
-<figures/mass_measurement.JPG, id=232, 1048.91875pt x 651.43375pt>
+<figures/mass_measurement.JPG, id=267, 1048.91875pt x 651.43375pt>
 File: figures/mass_measurement.JPG Graphic file (type jpg)
 <use figures/mass_measurement.JPG>
-Package pdftex.def Info: figures/mass_measurement.JPG  used on input line 143.
+Package pdftex.def Info: figures/mass_measurement.JPG  used on input line 150.
 (pdftex.def)             Requested size: 226.70963pt x 140.79108pt.
  [4 <./figures/motor_fixation.JPG> <./figures/torque_measurement.JPG> <./figures/encoder.JPG> <./figures/mass_measurement.JPG>]
-<figures/viscometer assembly.PNG, id=242, 1136.245pt x 652.4375pt>
+<figures/viscometer assembly.PNG, id=278, 1136.245pt x 652.4375pt>
 File: figures/viscometer assembly.PNG Graphic file (type png)
 <use figures/viscometer assembly.PNG>
-Package pdftex.def Info: figures/viscometer assembly.PNG  used on input line 156.
+Package pdftex.def Info: figures/viscometer assembly.PNG  used on input line 163.
 (pdftex.def)             Requested size: 226.70963pt x 130.17656pt.
-<figures/new_assembly.JPG, id=243, 1048.91875pt x 651.43375pt>
+<figures/new_assembly.JPG, id=279, 1048.91875pt x 651.43375pt>
 File: figures/new_assembly.JPG Graphic file (type jpg)
 <use figures/new_assembly.JPG>
-Package pdftex.def Info: figures/new_assembly.JPG  used on input line 156.
+Package pdftex.def Info: figures/new_assembly.JPG  used on input line 163.
 (pdftex.def)             Requested size: 226.70963pt x 140.79108pt.
-<figures/nano_schematic.png, id=245, 416.15475pt x 246.9225pt>
+<figures/nano_schematic.png, id=283, 416.15475pt x 246.9225pt>
 File: figures/nano_schematic.png Graphic file (type png)
 <use figures/nano_schematic.png>
-Package pdftex.def Info: figures/nano_schematic.png  used on input line 189.
-(pdftex.def)             Requested size: 283.39244pt x 168.1575pt.
+Package pdftex.def Info: figures/nano_schematic.png  used on input line 201.
+(pdftex.def)             Requested size: 236.15797pt x 140.1256pt.
  [5 <./figures/viscometer assembly.PNG> <./figures/new_assembly.JPG>]
-<figures/power_schematic.png, id=253, 578.16pt x 179.4705pt>
+<figures/power_schematic.png, id=292, 578.16pt x 179.4705pt>
 File: figures/power_schematic.png Graphic file (type png)
 <use figures/power_schematic.png>
-Package pdftex.def Info: figures/power_schematic.png  used on input line 217.
-(pdftex.def)             Requested size: 283.39244pt x 87.96869pt.
+Package pdftex.def Info: figures/power_schematic.png  used on input line 232.
+(pdftex.def)             Requested size: 236.15797pt x 73.30678pt.
  [6 <./figures/nano_schematic.png> <./figures/power_schematic.png>]
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/9'.
-(microtype)             Ignoring protrusion settings for this character.
-) (sections/05_errors_limitations.tex
-
-LaTeX Warning: Citation `esser1996' on page 7 undefined on input line 17.
-
-[7] [8]) (sections/04_cost_analysis.tex) (sections/06_testing_results.tex) (sections/07_discussion.tex
-Underfull \hbox (badness 10000) in paragraph at lines 16--2
-
- []
-
-[9]) (sections/08_conclusion.tex) (c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.bbl) (sections/09_appendix.tex) (sections/10_team.tex [10])
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 273.
+ (C:\Users\mohamed hesham\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 293.
+ [7] [8]) (sections/05_errors_limitations.tex [9]) (sections/04_cost_analysis.tex [10]) (sections/06_testing_results.tex [11]) (sections/07_discussion.tex) (sections/08_conclusion.tex [12]) (c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.bbl) (sections/09_appendix.tex) (sections/10_team.tex [13]
+<figures/team/mo_zein.jpeg, id=395, 862.22125pt x 1039.885pt>
+File: figures/team/mo_zein.jpeg Graphic file (type jpg)
+<use figures/team/mo_zein.jpeg>
+Package pdftex.def Info: figures/team/mo_zein.jpeg  used on input line 5.
+(pdftex.def)             Requested size: 72.54874pt x 87.49254pt.
+<figures/team/maya.jpeg, id=396, 867.24pt x 1156.32pt>
+File: figures/team/maya.jpeg Graphic file (type jpg)
+<use figures/team/maya.jpeg>
+Package pdftex.def Info: figures/team/maya.jpeg  used on input line 6.
+(pdftex.def)             Requested size: 72.54874pt x 96.7244pt.
+<figures/team/mo_hesh.JPG, id=397, 154.32657pt x 246.9225pt>
+File: figures/team/mo_hesh.JPG Graphic file (type jpg)
+<use figures/team/mo_hesh.JPG>
+Package pdftex.def Info: figures/team/mo_hesh.JPG  used on input line 7.
+(pdftex.def)             Requested size: 72.54874pt x 116.07996pt.
+<figures/team/ibrahim.jpeg, id=398, 785.18344pt x 1203.7472pt>
+File: figures/team/ibrahim.jpeg Graphic file (type jpg)
+<use figures/team/ibrahim.jpeg>
+Package pdftex.def Info: figures/team/ibrahim.jpeg  used on input line 8.
+(pdftex.def)             Requested size: 72.54874pt x 111.2163pt.
+<figures/team/gamal.jpeg, id=399, 520.19344pt x 784.43062pt>
+File: figures/team/gamal.jpeg Graphic file (type jpg)
+<use figures/team/gamal.jpeg>
+Package pdftex.def Info: figures/team/gamal.jpeg  used on input line 9.
+(pdftex.def)             Requested size: 72.54874pt x 109.4006pt.
+<figures/team/samy.jpeg, id=400, 766.36313pt x 1188.69093pt>
+File: figures/team/samy.jpeg Graphic file (type jpg)
+<use figures/team/samy.jpeg>
+Package pdftex.def Info: figures/team/samy.jpeg  used on input line 10.
+(pdftex.def)             Requested size: 72.54874pt x 112.52777pt.
+)
 Underfull \hbox (badness 10000) in paragraph at lines 5--32
 
  []
 
-[11
+[14
 
-] (c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.aux)
+ <./figures/team/mo_zein.jpeg> <./figures/team/maya.jpeg> <./figures/team/mo_hesh.JPG> <./figures/team/ibrahim.jpeg> <./figures/team/gamal.jpeg> <./figures/team/samy.jpeg>] (c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 4EAF5E79C4E1DB881FD292440FB480A7;6981.
+(rerunfilecheck)             Checksum: 26022322AE1ECB90A62EC5BDBA69B6CA;8132.
  ) 
 Here is how much of TeX's memory you used:
- 38762 strings out of 467871
- 813716 string characters out of 5413984
- 1370034 words of memory out of 5000000
- 66959 multiletter control sequences out of 15000+600000
- 728843 words of font info for 112 fonts, out of 8000000 for 9000
+ 39087 strings out of 467871
+ 818904 string characters out of 5413984
+ 1368164 words of memory out of 5000000
+ 67245 multiletter control sequences out of 15000+600000
+ 727004 words of font info for 114 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,20n,108p,1088b,1216s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb>
-Output written on "c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.pdf" (12 pages, 3127010 bytes).
+ 99i,20n,108p,1088b,1248s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/mohamed hesham/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on "c:\Users\mohamed hesham\Desktop\term 5\Fluid-Project--Viscometer\viscometer_report\build\report.pdf" (15 pages, 3729285 bytes).
 PDF statistics:
- 424 PDF objects out of 1000 (max. 8388607)
- 87 named destinations out of 1000 (max. 500000)
- 17274 words of extra memory for PDF output out of 17280 (max. 10000000)
+ 535 PDF objects out of 1000 (max. 8388607)
+ 122 named destinations out of 1000 (max. 500000)
+ 18376 words of extra memory for PDF output out of 20736 (max. 10000000)
 

@@ -1,4 +1,10 @@
 % !TEX root = ../report.tex
+% Let text share a page with figures/tables instead of leaving float-only pages
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+
 \section{Design and Methodology}\label{sec:design}
 
 \subsection{Measurement Principle and Governing Equations}\label{sec:principle}
@@ -18,8 +24,7 @@ The common engineering units are the centipoise and centistoke, where
 
 The viscometer operates using Couette flow, in which an inner spindle of radius $R_1$ rotates at
 angular velocity $\omega$ inside a stationary outer cup of radius $R_2$. Assuming steady, laminar
-flow of a Newtonian fluid, with no slip at the walls.\\
- Solving the tangential momentum equation with $v_\theta(R_1)=\omega R_1$ and
+flow of a Newtonian fluid, with no slip at the walls, solving the tangential momentum equation with $v_\theta(R_1)=\omega R_1$ and
 $v_\theta(R_2)=0$ gives the velocity distribution
 \begin{equation}\label{eq:velocity}
     v_\theta(r)=
@@ -80,7 +85,7 @@ Geometric constant (\cref{eq:working}) & $G$ & \SI{190.5}{\meter^{-3}} \rr
 \end{vtab}
 
 \noindent\Cref{tab:ranges} lists approximate torques and load-cell forces, with a lever arm of
-$\ell=\SI{57}{\milli\meter}$ (to be confirmed from the CAD model). The forces for low-viscosity
+$\ell=\SI{57}{\milli\meter}$. The forces for low-viscosity
 liquids are very small for the \SI{1}{\kilogram} load cell, so they rely on the current reading.
 
 \begin{vtab}{Expected torque and load-cell force at \SI{25}{\celsius}}{ranges}{5}
@@ -125,6 +130,8 @@ tuning, and a reference fluid:
 
 \subsection{Mechanical Design}\label{sec:mech}
 \subsubsection{Operating Concept}
+The mechanical parts were modelled in SolidWorks~\cite{solidworks}.
+
 The spindle is connected to the motor shaft through a rigid coupler, so it rotates at the motor speed
 inside the beaker. The motor is clamped in the horizontal stand through a bearing, which leaves its
 housing free to rotate together with the spindle (\cref{fig:mech_parts}a). A 3D-printed cap with a
@@ -166,38 +173,46 @@ The wooden parts were finished with blue Duco spray paint.
 
 \subsection{Hardware and Electronics}\label{sec:hw}
 \subsubsection{System Overview}
-The rotational viscometer determines fluid viscosity by combining controlled rotary mo
-tion with force, mass, rotational speed, and temperature measurements in a spindle
-and-beaker mechanical assembly. Rather than placing a rotary torque transducer di
-rectly on the spinning shaft, the apparatus employs a reaction-torque lever architecture.\\
-AJGA25-370DCgearmotor drives thesubmerged spindle inside the liquidsample held
-within a beaker. While the motor shaft turns the spindle, the motor housing is supported
-in a low-friction bearing so that it remains free to rotate. As the spindle rotates through
-the fluid, viscous shear drag opposes its motion. By Newton’s third law, an equal
-and-opposite reaction torque acts on the motor housing, causing an attached lever to
-swing outward and press against a top load cell, generating a measurable reaction
-force proportional to viscous drag torque.\\
-Because sample volumes poured into the beaker can vary between experimental runs,
-and submerged spindle depth directly affects viscous drag, a second bottom load cell
-sits beneath the beaker to tare the empty container, measure poured fluid mass, and
-support submerged depth and fill-level tracking. An encoder wheel paired with an
-LM393 photoelectric speed sensor tracks rotational speed, a DS18B20 digital probe
-monitors fluid temperature, a rotary encoder handles menu navigation and selection,
-and a 16x4 LCD with a Serial I2C LCD daughter module displays prompts and live test
-outputs. An Arduino Nano coordinates control, sensor acquisition, computation, and
-display updates
-\fig[0.6\linewidth]{nano_schematic.png}{Wiring diagram.}{wiring}
+The rotational viscometer determines fluid viscosity by combining controlled
+rotary motion with force, mass, rotational speed, and temperature measurements
+in a spindle-and-beaker mechanical assembly. Rather than placing a rotary torque
+transducer directly on the spinning shaft, the apparatus employs a
+reaction-torque lever architecture.
+
+A JGA25-370 DC gear motor drives the submerged spindle inside the liquid sample
+held in a beaker. While the motor shaft turns the spindle, the motor housing is
+supported in a low-friction bearing so that it remains free to rotate. As the
+spindle rotates through the fluid, viscous shear drag opposes its motion. By
+Newton's third law, an equal and opposite reaction torque acts on the motor
+housing, causing an attached lever to swing outward and press against a top load
+cell. This generates a measurable reaction force proportional to the viscous
+drag torque.
+
+Because the sample volume can vary between experimental runs, and the submerged
+spindle depth directly affects viscous drag, a second load cell sits beneath the
+beaker to tare the empty container, measure the mass of the poured fluid, and
+support tracking of the submerged depth and fill level. An encoder wheel paired
+with an LM393 photoelectric speed sensor tracks rotational speed, a DS18B20
+digital probe monitors fluid temperature, a rotary encoder handles menu
+navigation and selection, and a 16x4 LCD with a serial I2C module displays
+prompts and live test outputs. An Arduino Nano coordinates control, sensor
+acquisition, computation, and display updates. The circuit schematics were drawn
+in Proteus~\cite{proteus} (\cref{fig:wiring}).
+\fig[0.5\linewidth]{nano_schematic.png}{Wiring diagram.}{wiring}
 
 \subsubsection{Power Distribution}
-12V, 5A Supply and Buck Converter: The 12V, 5A supply powers the L298N Motor
-Driver Module for motor actuation and feeds the XL4016 buck converter module to
-provide a regulated 5 V rail for the controller, sensor and display circuits.\\
-Current and Voltage Drop Considerations: A 12V, 5A supply provides 60 W nomi
-nal capacity. Smooth PWM speed ramping limits startup and stall current spikes from
-the JGA25-370 DC gear motor, while decoupling capacitors across power rails reduce
-electrical noise and voltage ripple. Because the L298N driver introduces a voltage drop
-across its internal output stage, motor terminal voltage operates slightly below the 12
-V supply rail. \Cref{tab:powerbudget} lists the estimated current and power draw of each component.
+\textbf{12\,V, 5\,A supply and buck converter:} The \SI{12}{V}, \SI{5}{A} supply
+powers the L298N motor driver module for motor actuation and feeds the XL4016
+buck converter, which provides a regulated \SI{5}{V} rail for the controller,
+sensor and display circuits.
+
+\textbf{Current and voltage drop considerations:} A \SI{12}{V}, \SI{5}{A} supply
+provides \SI{60}{W} of nominal capacity. Smooth PWM speed ramping limits startup
+and stall current spikes from the JGA25-370 DC gear motor, while decoupling
+capacitors across the power rails reduce electrical noise and voltage ripple.
+Because the L298N driver introduces a voltage drop across its internal output
+stage, the motor terminal voltage is slightly below the \SI{12}{V} supply rail.
+The estimated current and power draw of each component are listed in \cref{tab:powerbudget}.
 \begin{vtab}{Estimated power budget}{powerbudget}{4}
 \vhead Component & Voltage & Current & Power \rr
 HX711 and load cell ($\times 2$) & \SI{5}{\volt} & \SI{20}{\milli\ampere} total & \SI{0.10}{\watt} \rr
@@ -211,48 +226,183 @@ Rotary encoder & \SI{5}{\volt} & \SI{1}{\milli\ampere} & \SI{0.005}{\watt} \rr
 DC motor (assumed stall) & \SI{12}{\volt} supply & \SI{2}{\ampere} & \SI{24}{\watt} \rr
 \end{vtab}
 
-Wiring and Cabling: Breadboard connections, jumper wires, sensor cables, and ca
-pacitors tie the subsystems together while keeping high-current motor leads separated
-from sensitive load cell and speed pulse lines.
-\fig[0.6\linewidth]{power_schematic.png}{Power inputs \& buck converter connections.}{Power}
+\textbf{Wiring and cabling:} Breadboard connections, jumper wires, sensor
+cables, and capacitors tie the subsystems together, while the high-current motor
+leads are kept separate from the sensitive load-cell and speed pulse lines.
+\fig[0.5\linewidth]{power_schematic.png}{Power inputs \& buck converter connections.}{Power}
 
-\subsubsection{Actuation \& Reaction Lever Mechanisms}
-Motor and Spindle Drive: The Arduino Nano outputs PWM and direction control sig
-nals to the L298, driving the JGA25-370 DC gear motor. Because the spindle is fixed
-in this design rather than swapped across runs, its radius (R1) and lever moment arm
-are constant mechanical parameters of the apparatus.\\
-Reaction Torque and Lever Action: As the spindle turns inside the sample fluid,
-viscous shear drag resists rotation. Because the motor housing is free to rotate in its
-bearing, reaction torque turns the housing slightly so the attached lever swings and
-presses against the top load cell
+\subsubsection{Actuation and Reaction Lever Mechanism}
+\textbf{Motor and spindle drive:} The Arduino Nano outputs PWM and direction
+control signals to the L298N, which drives the JGA25-370 DC gear motor. Because
+the spindle is fixed in this design rather than swapped between runs, its radius
+($R_1$) and the lever arm length are constant mechanical parameters of the
+apparatus.
+
+\textbf{Reaction torque and lever action:} As the spindle turns inside the
+sample fluid, viscous shear drag resists its rotation. Because the motor housing
+is free to rotate in its bearing, the reaction torque turns the housing slightly,
+so the attached lever swings and presses against the top load cell.
 
 \subsubsection{Sensing Channels}
-Top Load Cell + HX711 (Reaction Force): Measures the force exerted by the lever
-arm due to fluid drag reaction torque, amplified and digitized by its dedicated HX711
-module.\\
-Bottom Load Cell + HX711 (Fluid Mass and Depth): Positioned beneath the beaker,
-it tares the empty container and measures the mass of poured liquid, accounting for
-run-to-run volume differences and helping determine submerged spindle depth and fill
-level.\\
-Encoder Wheel + LM393 (Rotational Speed): The encoder wheel and LM393 
-photoelectric sensor provide pulse feedback used to compute rotational speed (RPM and
-angular velocity).\\
-DS18B20 (Fluid Temperature): Positioned to sense liquid temperature so test conditions 
-and temperature-dependent viscosity behavior are recorded alongside each measurement.
+\textbf{Top load cell and HX711 (reaction force):} Measures the force exerted by
+the lever arm due to the fluid drag reaction torque. The signal is amplified and
+digitised by a dedicated HX711 module.
+
+\textbf{Bottom load cell and HX711 (fluid mass and depth):} Positioned beneath
+the beaker, it tares the empty container and measures the mass of the poured
+liquid. This accounts for volume differences between runs and helps determine
+the submerged spindle depth and fill level.
+
+\textbf{Encoder wheel and LM393 (rotational speed):} The encoder wheel and LM393
+photoelectric sensor provide pulse feedback used to compute the rotational speed
+(rpm and angular velocity).
+
+\textbf{DS18B20 (fluid temperature):} Senses the liquid temperature, so that test
+conditions and temperature-dependent viscosity behaviour are recorded with each
+measurement.
 
 \subsubsection{User Interface and Display Hardware}
-Rotary Encoder + 16x4 LCD (with I2C Daughter Module): Replaces separate push
-buttons for menu selection. The user turns the rotary encoder to choose the liquid
-(water, glycerin or honey), presses it to start the test, and views prompts and live 
-calculated outputs on the 16x4 LCD via the I2C daughter module.
+\textbf{Rotary encoder and 16x4 LCD (with I2C module):} The rotary encoder
+replaces separate push buttons for menu selection. The user turns it to choose
+the liquid (water, glycerin or honey) and presses it to start the test. Prompts
+and live calculated outputs are shown on the 16x4 LCD through the I2C module.
 
 \subsection{Firmware and Signal Processing}\label{sec:fw}
-\todo{Acquisition, calibration, current/torque sensor fusion, conversion to $\dyn$ and $\kin$, display logic, flowchart. Full code goes
-in the appendix.}
+
+\subsubsection{Code Architecture}
+The Arduino Nano firmware, written in the Arduino IDE~\cite{arduinoide}, is split into modules, each made of a header (\texttt{.h}) and a source
+(\texttt{.cpp}) file, so that one sensor or function can be tested and changed without rewriting the
+rest. The main sketch, \texttt{Viscometer.ino}, contains \texttt{setup()}, \texttt{loop()} and the
+state machine that coordinates the modules. The header-only file \texttt{config.h} is shared across
+the project and holds the global constants, pin definitions, hardware settings and calibration
+defaults. At startup, the \texttt{hardware} module checks that all required hardware is available.
+\texttt{config.h} is linked to \texttt{Viscometer.ino} and to the \texttt{scale}, \texttt{temp}, \texttt{motor}, \texttt{torque}
+and \texttt{Stats} modules. \Cref{fig:fw_overview} shows this top-level structure.
+
+\usetikzlibrary{positioning}
+\tikzset{
+  fwbox/.style={draw=blue!45!black, rounded corners=2pt, thick, fill=blue!4,
+    align=center, font=\small, inner sep=5pt, minimum height=11mm},
+  fwmain/.style={fwbox, fill=blue!45!black, text=white},
+  fwarrow/.style={->, >=latex, thick, draw=blue!45!black},
+}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+  \node[fwbox, text width=44mm] (hw) at (-5.5,0) {\texttt{\bfseries hardware.h / hardware.cpp}\\Hardware status and self-check: checks that all required hardware is available at startup};
+  \node[fwmain, text width=44mm] (main) at (0,0) {\texttt{\bfseries Viscometer.ino}\\Main application / entry point: \texttt{setup()}, \texttt{loop()}, state machine, system coordination, main event loop};
+  \node[fwbox, dashed, text width=44mm] (cfg) at (5.5,0) {\texttt{\bfseries config.h} (header only)\\Global constants, pin definitions, hardware settings, calibration defaults};
+  \node[fwbox, text width=45mm] (ui) at (-5.5,-3.6) {\textbf{User interface}\\\texttt{buttons.h / buttons.cpp}\\\texttt{lcd.h / lcd.cpp}};
+  \node[fwbox, text width=45mm] (sen) at (0,-3.6) {\textbf{Sensors}\\\texttt{encoder.h / encoder.cpp}\\\texttt{ina219.h / ina219.cpp}\\\texttt{scale.h / scale.cpp}\\\texttt{temp.h / temp.cpp}};
+  \node[fwbox, text width=45mm] (mot) at (5.5,-3.6) {\textbf{Motor actuation and control}\\\texttt{motor.h / motor.cpp}};
+  \draw[fwarrow] (hw) -- (main);
+  \draw[fwarrow, dashed] (cfg) -- (main);
+  \draw[fwarrow] (main.south) -- (sen.north);
+  \draw[fwarrow] (main.south) -- ++(0,-0.35) -| (ui.north);
+  \draw[fwarrow] (main.south) -- ++(0,-0.35) -| (mot.north);
+\end{tikzpicture}
+\caption{Entry point, configuration and top-level structure.}\label{fig:fw_overview}
+\end{figure}
+
+\subsubsection{Input, Output and Motor Control}
+The user interface handles the menu input and the display, while the motor module regulates the
+speed of the DC motor (\cref{fig:fw_ui}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+  \node[fwbox, text width=44mm] (b) at (0,0) {\texttt{\bfseries buttons.h / buttons.cpp}\\Button debounce, state changes, menu navigation};
+  \node[fwbox, text width=44mm] (l) at (5.5,0) {\texttt{\bfseries lcd.h / lcd.cpp}\\LCD interface, display menus, status and telemetry};
+  \node[fwbox, text width=44mm] (m) at (11,0) {\texttt{\bfseries motor.h / motor.cpp}\\PI control loop for DC motor speed regulation};
+\end{tikzpicture}
+\caption{User interface and motor control files.}\label{fig:fw_ui}
+\end{figure}
+
+\subsubsection{Data Acquisition and Processing}
+Four modules acquire the measurements (\cref{fig:fw_sensors}). The \texttt{fusion} module combines
+the current and load-cell readings, and \texttt{torque} handles the torque calculation
+(\cref{eq:measurements}). The \texttt{viscosity} module then calculates the viscosity
+(\cref{eq:working}), as shown in \cref{fig:fw_chain}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+  \node[fwbox, text width=62mm] (e) at (0,0) {\texttt{\bfseries encoder.h / encoder.cpp}\\RPM readings from 20-slot encoder wheel};
+  \node[fwbox, text width=62mm] (i) at (7.6,0) {\texttt{\bfseries ina219.h / ina219.cpp}\\INA219 current/voltage sensor readings};
+  \node[fwbox, text width=62mm] (s) at (0,-1.9) {\texttt{\bfseries scale.h / scale.cpp}\\1 kg load cell reading for mass measurement};
+  \node[fwbox, text width=62mm] (t) at (7.6,-1.9) {\texttt{\bfseries temp.h / temp.cpp}\\Temperature sensor reading};
+\end{tikzpicture}
+\caption{Sensor and data acquisition files.}\label{fig:fw_sensors}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+  \node[fwbox, text width=62mm] (f) at (0,0) {\texttt{\bfseries fusion.h / fusion.cpp}\\Sensor fusion: combines INA219 and 1 kg load cell readings to measure torque};
+  \node[fwbox, text width=62mm] (q) at (8.4,0) {\texttt{\bfseries torque.h / torque.cpp}\\Torque calculation from load cell measurement};
+  \node[fwmain, text width=72mm] (v) at (4.2,-3) {\texttt{\bfseries viscosity.h / viscosity.cpp}\\Viscosity calculation from torque, RPM and shear/geometry formulas};
+  \node[fwbox, text width=62mm] (in1) at (0,2.2) {From \texttt{ina219} and \texttt{scale}};
+  \node[fwbox, text width=30mm] (enc) at (-1.8,-3) {From \texttt{encoder}};
+  \node[fwbox, text width=30mm] (tmp) at (10.2,-3) {From \texttt{temp}};
+  \draw[fwarrow] (in1) -- (f);
+  \draw[fwarrow] (f) -- (q);
+  \draw[fwarrow] (f.south) -- (v);
+  \draw[fwarrow] (q.south) -- (v);
+  \draw[fwarrow] (enc) -- (v);
+  \draw[fwarrow] (tmp) -- (v);
+\end{tikzpicture}
+\caption{Data fusion, torque processing and viscosity calculation.}\label{fig:fw_chain}
+\end{figure}
+
+\subsubsection{Calibration and Statistics}
+The calibration and statistics modules (\cref{fig:fw_cal}) support the accuracy and uncertainty
+analysis of the readings.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+  \node[fwbox, text width=62mm] (c) at (0,0) {\texttt{\bfseries calibration.h / calibration.cpp}\\Calibration routines, zeroing, scale/sensor offset adjustment};
+  \node[fwbox, text width=62mm] (st) at (8.4,0) {\texttt{\bfseries Stats.h / Stats.cpp}\\Statistical calculations and error analysis (mean, variance, error bounds)};
+  \draw[fwarrow] (c) -- (st);
+\end{tikzpicture}
+\caption{Calibration and statistical analysis.}\label{fig:fw_cal}
+\end{figure}
 
 \subsection{Integration and Operating Procedure}\label{sec:procedure}
-\owner{All}
+
+\subsubsection{System Integration}
 \begin{enumerate}
-  \item \todo{Step 1}
-  \item \todo{Step 2}
+    \item Attach the vertical and horizontal stands to the base and place the bottom load cell under the
+    beaker position, with the foam layers around the beaker seat.
+    \item Fit the motor in the bearing of the horizontal stand, fix the cap and lever arm to its housing,
+    and check that the housing turns freely and the lever rests against the top load cell.
+    \item Join the spindle to the motor shaft with the rigid coupler, then mount the encoder wheel,
+    speed sensor and temperature probe. Check that the spindle is vertical, centred in the beaker and
+    does not touch the walls or the probe.
+    \item Wire the sensors, motor driver and LCD to the Arduino Nano (\cref{fig:wiring}). Set the buck
+    converter output to \SI{5}{\volt} before connecting it to the electronics.
+    \item Upload the firmware, power the device and confirm that the startup hardware check passes.
+    \item Calibrate the load cells, current reading and reference correction as described in
+    \cref{sec:principle}.
+\end{enumerate}
+
+\subsubsection{Operating Procedure}
+\begin{enumerate}
+    \item Place the device on a level, stable surface and connect the \SI{12}{\volt} supply.
+    \item Make sure that the spindle and beaker are clean and dry.
+    \item Place the empty beaker on the bottom load cell and tare it.
+    \item Allow the motor to warm up, then record the air tare with the spindle running outside the liquid
+    at the test speed.
+    \item With the motor stopped, pour the sample up to the fill mark. Lower the spindle slowly into the
+    liquid to avoid trapping air bubbles, and wait for the temperature to settle.
+    \item Turn the rotary encoder to select the liquid and press it to start. The firmware applies
+    \SI{13}{rpm} for low-viscosity liquids or \SI{60}{rpm} for high-viscosity liquids.
+    \item Wait for a stable reading. It is accepted only if the temperature drift is within the limit
+    given in \cref{sec:runtime-check}.
+    \item Record the temperature, speed, torque, dynamic viscosity and kinematic viscosity from the LCD.
+    A ``VORTEX RISK'' warning marks the result as indicative, and an ``OUT OF RANGE'' fault means the test
+    must be stopped and checked.
+    \item Stop the motor, lift the spindle out, and clean the spindle, probe and beaker before the next
+    sample.
 \end{enumerate}

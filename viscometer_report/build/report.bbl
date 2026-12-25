@@ -1,8 +1,53 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{margules1881}
+M.~Margules, ``{\"U}ber die {B}estimmung des {R}eibungs- und
+  {G}leitcoefficienten aus ebenen {B}ewegungen einer {F}l{\"u}ssigkeit,'' {\em
+  Sitzungsberichte der Akademie der Wissenschaften in Wien}, vol.~83,
+  pp.~588--602, 1881.
+
+\bibitem{macosko1994}
+C.~W. Macosko, {\em Rheology: Principles, Measurements, and Applications}.
+\newblock VCH, 1994.
+
+\bibitem{huber2009}
+M.~L. Huber, R.~A. Perkins, A.~Laesecke, D.~G. Friend, J.~V. Sengers, M.~J.
+  Assael, I.~N. Metaxa, E.~Vogel, R.~Mare{\v{s}}, and K.~Miyagawa, ``New
+  international formulation for the viscosity of {H$_2$O},'' {\em Journal of
+  Physical and Chemical Reference Data}, vol.~38, no.~2, pp.~101--125, 2009.
+
+\bibitem{cheng2008}
+N.-S. Cheng, ``Formula for the viscosity of a glycerol--water mixture,'' {\em
+  Industrial \& Engineering Chemistry Research}, vol.~47, no.~9,
+  pp.~3285--3288, 2008.
+
+\bibitem{solidworks}
+{Dassault Syst{\`e}mes}, ``{SOLIDWORKS}.'' \url{https://www.solidworks.com}.
+\newblock Computer-aided design software.
+
+\bibitem{proteus}
+{Labcenter Electronics}, ``Proteus {D}esign {S}uite.''
+  \url{https://www.labcenter.com}.
+\newblock Electronic design and simulation software.
+
+\bibitem{arduinoide}
+{Arduino}, ``Arduino {IDE}.'' \url{https://www.arduino.cc/en/software}.
+\newblock Software.
 
 \bibitem{taylor1923}
 G.~I. Taylor, ``Stability of a viscous liquid contained between two rotating
   cylinders,'' {\em Philosophical Transactions of the Royal Society A},
   vol.~223, pp.~289--343, 1923.
+
+\bibitem{pattankar2017}
+R.~Pattankar, A.~P. Sharaj, S.~Kishore, R.~Lochan~P, and K.~Kumar K~U,
+  ``Analysis of {T}aylor--{C}ouette flow between annulus of rotating
+  cylinders,'' {\em International Journal of Mechanical and Production
+  Engineering}, vol.~5, no.~9, pp.~101--105, 2017.
+
+\bibitem{esser1996}
+A.~Esser and S.~Grossmann, ``Analytic expression for {T}aylor--{C}ouette
+  stability boundary,'' {\em Physics of Fluids}, vol.~8, no.~7, pp.~1814--1819,
+  1996.
 
 \end{thebibliography}

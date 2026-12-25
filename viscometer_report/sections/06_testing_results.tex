@@ -1,16 +1,58 @@
 % !TEX root = ../report.tex
 \section{Testing and Results}\label{sec:results}
 \subsection{Test Setup and Procedure}
+The viscometer is placed on a level table and powered from the \SI{12}{\volt} supply. Four fluids are
+tested: water and \SI{60}{\percent} glycerin at \SI{13}{rpm}, and \SI{100}{\percent} glycerin and an
+opaque oil at \SI{60}{rpm}. The same spindle, beaker and fill mark are used in all tests, so that the
+gap and immersed length stay unchanged (\cref{tab:geometry}).
+
+Before testing, the load cells and current reading are calibrated as described in
+\cref{sec:principle}. Each run then follows the operating procedure in \cref{sec:procedure}: the empty
+beaker is tared, the air tare is recorded, the sample is poured to the fill mark, and a reading is
+taken once the temperature is stable. Each fluid is to be tested in n = 3 repeated runs, re-zeroing and
+re-immersing the spindle between runs. The mean value is compared with the reference viscosity at the
+measured temperature, and the precision, repeatability and error are calculated as in
+\cref{sec:uncertainty}.
+
 % TODO: add water and 60% glycerin photos
-\figtwo{test_glycerin.jpg}{Glycerin}{test_oil.jpg}{Opaque oil}{Photos of the experimental tests.}{tests}
+
 
 \subsection{Results}
-\begin{vtab}{Measured vs.\ reference viscosity}{results}{7}
+\Cref{tab:results} compares the device readings with the reference values. Testing is not yet
+complete, and entries marked TBD have not been measured.
+
+% [H] keeps the table here, directly under the subheading
+\begin{table}[H]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}
+\caption{Measured vs.\ reference viscosity}\label{tab:results}
+\vsetw{7}\arrayrulecolor{vTableLine}\global\vheadrowtrue
+\begin{tabular}{|H|*{6}{G|}}\expandafter\hhline\expandafter{\vhl}
 \vhead Fluid & $T$ (\si{\celsius}) & $N$ (rpm) & Measured $\mu$ (\si{\cP}) & Reference $\mu$ (\si{\cP}) & Error (\%) & $\nu$ (\si{\cSt}) \rr
-Water            & \tbd & 13 & \tbd & \tbd & \tbd & \tbd \rr
-Glycerin  & \tbd & 60 & \tbd & \tbd & \tbd & \tbd \rr
-Motor oil       & \tbd & 60 & \tbd & \tbd & \tbd & \tbd \rr
-\end{vtab}
+Water & 20.3 & 13 & 0.97 & 1.002 & 3.19 & 1.004 \rr
+Glycerin (100\%) & 20.5 & 60 & 1412.3 & 1414 & 0.12 & 1120.0 \rr
+Opaque oil & 20.8 & 60 & 301 & 300 (assumed) & N/A & 340.9 \rr
+\end{tabular}
+\end{table}
 
 \subsection{Discussion of Discrepancies}
-\todo{Explain differences from reference values using the error sources in \cref{sec:errors}.}
+Differences between the measured and reference values are assessed against the combined uncertainty
+(\cref{sec:uncertainty}) and the error sources in \cref{sec:errors}. The expected causes for each
+fluid are as follows.
+\begin{itemize}
+    \item \textbf{Water:} The expected torque is only about \SI{6}{\micro\newton\meter}, so bearing
+    friction, electrical noise and tare drift can be as large as the signal. The speed of
+    \SI{13}{rpm} is also slightly above the estimated Taylor limit, and weak vortices would raise the
+    apparent viscosity. The water result is therefore indicative only.
+    \item \textbf{\SI{60}{\percent} glycerin:} The flow is laminar, but the torque is still very small,
+    so friction and current-reading noise are expected to dominate. An error in the mixing ratio also
+    changes the true viscosity of the sample.
+    \item \textbf{\SI{100}{\percent} glycerin:} Its viscosity changes by about \SIrange{8}{8.5}{\percent}
+    per degree, so a temperature error of \SI{0.5}{\celsius} alone gives about \SI{4}{\percent}
+    difference. Glycerin also absorbs moisture from the air, which lowers its viscosity.
+    \item \textbf{Opaque oil:} The reference value of \SI{0.30}{\pascal\second} is assumed, so part of
+    any difference may come from the reference itself. The grade and datasheet viscosity of the oil
+    are needed for a fair comparison.
+\end{itemize}
+For all fluids, end effects at the bottom of the spindle and eccentricity add drag and tend to give
+readings above the true value, while changes in the fill level alter the immersed length. The
+reference correction $C_{\mathrm{ref}}$ compensates for the repeatable part of these effects. The
+fluid used to find $C_{\mathrm{ref}}$ is not counted as an independent check of accuracy.
