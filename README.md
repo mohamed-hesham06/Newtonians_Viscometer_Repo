@@ -14,9 +14,7 @@
 
 **A portable, low-cost rotational viscometer that reads temperature, speed, dynamic viscosity (cP) and kinematic viscosity (cSt) of transparent and opaque liquids.**
 
-<<<<<<< HEAD
-<img src="viscometer_report/figures/viscometer (1).png" alt="CAD model of the final viscometer design" width="750">
-=======
+<img src="documentation/figures/viscometer%20(1).png" alt="CAD model of the final viscometer design" width="750">
 
 *CAD model of the final design*
 
@@ -82,7 +80,7 @@ Fluid-Project--Viscometer/
 ├── 🔌 hardware/            # Schematics, wiring diagrams, datasheets
 ├── 💻 firmware/            # Arduino source code and calibration data
 ├── 📐 theoretical/         # Derivations and uncertainty analysis
-├── 📝 viscometer_report/   # LaTeX report and figures
+├── 📝 documentation/       # Report and figures
 └── 📄 README.md
 ```
 
