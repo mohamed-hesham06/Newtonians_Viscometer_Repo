@@ -14,7 +14,7 @@
 
 **A portable, low-cost rotational viscometer that reads temperature, speed, dynamic viscosity (cP) and kinematic viscosity (cSt) of transparent and opaque liquids.**
 
-<img src="documentation/figures/viscometer%20(1).png" alt="CAD model of the final viscometer design" width="750">
+<img src="documentation/figures/viscometer%20(1).png" alt="CAD model of the final viscometer design" width="450">
 
 *CAD model of the final design*
 
