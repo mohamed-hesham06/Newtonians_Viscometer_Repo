@@ -131,6 +131,19 @@ Total bill of materials: **2005 EGP**. The full itemized list is in the report.
 
 ---
 
+## 📬 Contact & Acknowledgments
+
+**Team:**
+
+- **Mohamed Zein**: [LinkedIn](https://www.linkedin.com/in/mohamed-zein-el-din-7617b7316?utm_source=share_via&utm_content=profile&utm_medium=member_ios) 
+- **Maya El-Mekky**: [LinkedIn](https://www.linkedin.com/in/maya-elmekky-7a1b61364?utm_source=share_via&utm_content=profile&utm_medium=member_ios) 
+- **Mohamed Hesham**: [LinkedIn](https://www.linkedin.com/in/mohamed-hesham-11a46a356/) 
+- **Ibrahim Nour**: [LinkedIn](https://www.linkedin.com/in/ibrahim-nour-b05133382/) 
+- **Abdelrahman Elgamal**: [LinkedIn](https://www.linkedin.com/in/abdelrahman-elgamal-b55b9a381?utm_source=share_via&utm_content=profile&utm_medium=member_android) 
+- **Abdelrahman Samy**: [LinkedIn](https://www.linkedin.com/in/abdelrahman-samy-313a55379?utm_source=share_via&utm_content=profile&utm_medium=member_android) 
+
+Special thanks to Dr. Essam Nabil Ahmed, Eng. Aya Khaled and Eng. Hagar El Halawani for their supervision and support.
+
 ## 🎓 Supervision
 
 | | |
